@@ -49,6 +49,7 @@ mock.module(
 let registerDoctorAction: typeof import("../src/app/(admin)/admin/doctors/actions").registerDoctorAction;
 let registerStaffAction: typeof import("../src/app/(admin)/admin/staff/actions").registerStaffAction;
 let getEmployeeDetailsAction: typeof import("../src/app/(admin)/admin/employee-details-action").getEmployeeDetailsAction;
+let updateEmployeeDetailsAction: typeof import("../src/app/(admin)/admin/employee-details-action").updateEmployeeDetailsAction;
 let DoctorsPage: typeof import("../src/app/(admin)/admin/doctors/page").default;
 let StaffPage: typeof import("../src/app/(admin)/admin/staff/page").default;
 before(async () => {
@@ -56,7 +57,7 @@ before(async () => {
     await import("../src/app/(admin)/admin/doctors/actions"));
   ({ registerStaffAction } =
     await import("../src/app/(admin)/admin/staff/actions"));
-  ({ getEmployeeDetailsAction } =
+  ({ getEmployeeDetailsAction, updateEmployeeDetailsAction } =
     await import("../src/app/(admin)/admin/employee-details-action"));
   ({ default: DoctorsPage } =
     await import("../src/app/(admin)/admin/doctors/page"));
@@ -604,4 +605,117 @@ test("employee details renew the session on 401 and show safe errors for 403 and
       message,
     });
   }
+});
+
+
+function editForm(nationalId: string) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries({
+    firstName: "Ana",
+    lastName: "Perez",
+    email: "ana@example.com",
+    nationalIdentificationNumber: nationalId,
+    medicalLicenseNumber: "MED-98765",
+    staffRole: "Administrator",
+    password: "ignored",
+  })) {
+    form.set(key, value);
+  }
+  return form;
+}
+
+function editBackend(
+  section: "doctors" | "staff",
+  status = 204,
+  existingId: string | null = "01234567",
+  caller: unknown = administrator,
+) {
+  const { item } = detailsBackend(section, 200, caller);
+  const detailFetch = globalThis.fetch;
+  const methods: string[] = [];
+  let body: Record<string, unknown> | undefined;
+  globalThis.fetch = async (input, init) => {
+    const path = new URL(String(input)).pathname;
+    if (path === "/api/auth/session") return detailFetch(input, init);
+    assert.equal(path, "/api/" + section + "/" + detailProfileId);
+    assert.equal(init?.cache, "no-store");
+    assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer admin-token");
+    methods.push(init?.method ?? "");
+    if (init?.method === "GET") {
+      return Response.json({
+        ...item,
+        nationalIdentificationNumber: existingId,
+        ...(status === 204 ? body : undefined),
+      });
+    }
+    assert.equal(init?.method, "PUT");
+    body = JSON.parse(String(init?.body));
+    if (status === 204) return new Response(null, { status });
+    return Response.json(
+      status === 400
+        ? { errors: { Email: ["Private diagnostic"] } }
+        : { message: status === 409 ? "Email is already registered." : "Private diagnostic" },
+      { status },
+    );
+  };
+  return { methods, getBody: () => body };
+}
+
+test("employee edits send only allowed fields and reload detail after 204", async () => {
+  for (const section of ["doctors", "staff"] as const) {
+    const { methods, getBody } = editBackend(section);
+    const result = await updateEmployeeDetailsAction(section, detailProfileId, editForm("00123456"));
+    assert.deepEqual(methods, ["PUT", "GET"]);
+    assert.deepEqual(getBody(), {
+      firstName: "Ana",
+      lastName: "Perez",
+      email: "ana@example.com",
+      nationalIdentificationNumber: "00123456",
+      ...(section === "doctors" ? { medicalLicenseNumber: "MED-98765" } : {}),
+    });
+    assert.equal(result.saved, true);
+    assert.equal(result.detail?.data?.nationalIdentificationNumber, "00123456");
+  }
+});
+
+test("employee edits allow null only for a confirmed missing national ID", async () => {
+  const legacy = editBackend("staff", 204, null);
+  await updateEmployeeDetailsAction("staff", detailProfileId, editForm(""));
+  assert.deepEqual(legacy.methods, ["GET", "PUT", "GET"]);
+  assert.equal(legacy.getBody()?.nationalIdentificationNumber, null);
+
+  const existing = editBackend("staff");
+  const rejected = await updateEmployeeDetailsAction("staff", detailProfileId, editForm(""));
+  assert.deepEqual(existing.methods, ["GET"]);
+  assert.ok(rejected.errors?.nationalIdentificationNumber);
+
+  const invalid = editBackend("staff");
+  const malformed = await updateEmployeeDetailsAction("staff", detailProfileId, editForm(" 01234567"));
+  assert.deepEqual(invalid.methods, []);
+  assert.ok(malformed.errors?.nationalIdentificationNumber);
+});
+
+test("employee edits require an active administrator and preserve existing API error handling", async () => {
+  const denied = editBackend("staff", 204, null, { ...administrator, accountStatus: 3 });
+  await assert.rejects(updateEmployeeDetailsAction("staff", detailProfileId, editForm("01234567")), { message: "NOT_FOUND" });
+  assert.deepEqual(denied.methods, []);
+
+  for (const [status, message] of [
+    [400, "Please check the highlighted fields."],
+    [403, "You do not have permission to perform this action."],
+    [404, "This profile could not be found."],
+    [409, "Email is already registered."],
+  ] as const) {
+    const { methods } = editBackend("staff", status);
+    const result = await updateEmployeeDetailsAction("staff", detailProfileId, editForm("01234567"));
+    assert.equal(result.message, message);
+    if (status === 400) assert.deepEqual(result.errors?.email, ["Check this field. The value was not accepted."]);
+    assert.deepEqual(methods, ["PUT"]);
+  }
+
+  const expired = editBackend("staff", 401);
+  await assert.rejects(updateEmployeeDetailsAction("staff", detailProfileId, editForm("01234567")), {
+    message: "REDIRECT:/session/refresh?returnTo=%2Fadmin%2Fstaff%3Fpage%3D2",
+  });
+  assert.deepEqual(expired.methods, ["PUT"]);
 });

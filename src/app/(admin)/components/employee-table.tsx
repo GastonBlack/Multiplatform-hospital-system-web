@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import type { DirectorySection } from "@/features/admin/types";
 import type { DirectoryState } from "../admin/directory.server";
 import { getEmployeeDetailsAction } from "../admin/employee-details-action";
@@ -27,6 +28,7 @@ export function EmployeeTable({
   pending,
   onPage,
 }: EmployeeTableProps) {
+  const router = useRouter();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [details, setDetails] = useState<EmployeeDetailsResult | null>(null);
   const [detailsPending, startDetailsTransition] = useTransition();
@@ -71,6 +73,12 @@ export function EmployeeTable({
         result={details}
         onClose={() => {
           if (!dialogRef.current?.open) setDetails(null);
+        }}
+        onSaved={(detail) => {
+          if (dialogRef.current?.open) {
+            setDetails((current) => current === details ? detail : current);
+          }
+          router.refresh();
         }}
       />
       <div className="overflow-x-auto">

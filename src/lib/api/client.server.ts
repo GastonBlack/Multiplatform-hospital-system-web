@@ -3,7 +3,7 @@ import { ApiError, parseApiError } from "./errors";
 
 export async function api<T>(
   path: string,
-  options: { method?: "GET" | "POST"; body?: unknown; token?: string } = {},
+  options: { method?: "GET" | "POST" | "PUT"; body?: unknown; token?: string } = {},
 ): Promise<T> {
   const base = process.env.API_BASE_URL;
   if (!base)

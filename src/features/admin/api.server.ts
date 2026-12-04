@@ -8,6 +8,8 @@ import type {
   RegisterDoctorResponse,
   RegisterStaffRequest,
   RegisterStaffResponse,
+  UpdateDoctorRequest,
+  UpdateEmployeeRequest,
 } from "./types";
 
 export const getDoctorDirectory = (token: string, query: URLSearchParams) =>
@@ -23,6 +25,28 @@ export const getDoctorDetails = (token: string, doctorId: string) =>
 
 export const getStaffDetails = (token: string, staffId: string) =>
   api<StaffDirectoryItem>(`/api/staff/${encodeURIComponent(staffId)}`, { token });
+
+export const updateDoctorDetails = (
+  token: string,
+  doctorId: string,
+  body: UpdateDoctorRequest,
+) =>
+  api<void>(`/api/doctors/${encodeURIComponent(doctorId)}`, {
+    method: "PUT",
+    token,
+    body,
+  });
+
+export const updateStaffDetails = (
+  token: string,
+  staffId: string,
+  body: UpdateEmployeeRequest,
+) =>
+  api<void>(`/api/staff/${encodeURIComponent(staffId)}`, {
+    method: "PUT",
+    token,
+    body,
+  });
 
 export const registerDoctor = (token: string, body: RegisterDoctorRequest) =>
   api<RegisterDoctorResponse>("/api/doctors/register", {

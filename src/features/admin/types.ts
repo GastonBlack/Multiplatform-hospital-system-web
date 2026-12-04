@@ -30,6 +30,14 @@ export interface StaffDirectoryItem extends EmployeeDirectoryItem {
   staffRole: StaffRole;
 }
 
+export type UpdateEmployeeRequest = Pick<
+  EmployeeDirectoryItem,
+  "firstName" | "lastName" | "email" | "nationalIdentificationNumber"
+>;
+
+export type UpdateDoctorRequest = UpdateEmployeeRequest &
+  Pick<DoctorDirectoryItem, "medicalLicenseNumber">;
+
 export interface EmployeeRegistration {
   firstName: string;
   lastName: string;

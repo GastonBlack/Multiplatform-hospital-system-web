@@ -36,6 +36,7 @@ mock.module(pathToFileURL(resolve("src/lib/auth/session.server.ts")).href, {
   exports: {
     readToken: async () => accessToken,
     readRefreshToken: async () => refreshToken,
+    clearTokens: async () => {},
   },
 });
 mock.module(

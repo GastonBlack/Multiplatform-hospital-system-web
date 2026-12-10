@@ -8,3 +8,5 @@ export interface UserProfile {
   profileType: ProfileType;
   accountStatus: AccountStatus;
 }
+
+export type AccountChange = "suspend" | "reactivate";

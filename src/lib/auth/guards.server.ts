@@ -1,7 +1,7 @@
 import "server-only";
 import { notFound, redirect } from "next/navigation";
 import { getRenderSession } from "./render-session.server";
-import { isActiveAdmin } from "./policy";
+import { isActiveAdmin, isActiveReceptionist } from "./policy";
 
 export async function requireSession() {
   const auth = await getRenderSession();
@@ -12,5 +12,11 @@ export async function requireSession() {
 export async function requireAdmin() {
   const auth = await getRenderSession();
   if (!auth || !isActiveAdmin(auth.session)) notFound();
+  return auth;
+}
+
+export async function requireReceptionist() {
+  const auth = await getRenderSession("/reception");
+  if (!auth || !isActiveReceptionist(auth.session)) notFound();
   return auth;
 }

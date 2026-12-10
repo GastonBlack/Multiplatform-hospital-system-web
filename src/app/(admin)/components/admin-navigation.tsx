@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Stethoscope, UsersRound } from "lucide-react";
+import { LayoutDashboard, Stethoscope, UserRound, UsersRound } from "lucide-react";
 
 const sections = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/doctors", label: "Doctors", icon: Stethoscope },
   { href: "/admin/staff", label: "Staff", icon: UsersRound },
+  { href: "/admin/patients", label: "Patients", icon: UserRound },
 ];
 
 export function AdminNavigation() {

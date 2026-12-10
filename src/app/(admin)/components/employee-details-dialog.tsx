@@ -2,7 +2,8 @@
 
 import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Pencil, UserRound, X } from "lucide-react";
-import type { getEmployeeDetailsAction } from "../admin/employee-details-action";
+import { changeEmployeeAccountAction, type getEmployeeDetailsAction } from "../admin/employee-details-action";
+import { AccountStatusActions } from "@/app/components/account-status-actions";
 import { EmployeeEditForm } from "./employee-edit-form";
 import {
   accountStatusBackgrounds,
@@ -34,6 +35,7 @@ export function EmployeeDetailsDialog({
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{ text: string; error: boolean }>();
   const employee = result?.data;
   const fields: (readonly [string, ReactNode])[] = employee
     ? [
@@ -73,6 +75,7 @@ export function EmployeeDetailsDialog({
       onClose={() => {
         setEditing(false);
         setSaved(false);
+        setStatusMessage(undefined);
         onClose();
       }}
       onCancel={(event) => {
@@ -130,6 +133,11 @@ export function EmployeeDetailsDialog({
         <>
           <div className="bg-[#f5f7fb] p-5">
             {saved && <p role="status" className="mb-3 text-sm text-[#32654b]">Changes saved.</p>}
+            {statusMessage && (
+              <p role={statusMessage.error ? "alert" : "status"} className={`mb-3 text-sm ${statusMessage.error ? "text-red-700" : "text-[#32654b]"}`}>
+                {statusMessage.text}
+              </p>
+            )}
             {result?.message && (
               <p role="alert" className="text-sm text-red-700">{result.message}</p>
             )}
@@ -144,12 +152,34 @@ export function EmployeeDetailsDialog({
               </dl>
             )}
           </div>
-          <form method="dialog" className="flex justify-end gap-2 border-t border-[#dce2ec] px-5 py-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-[#dce2ec] px-5 py-4">
+            {employee && (
+              <AccountStatusActions
+                name={`${employee.firstName} ${employee.lastName}`}
+                status={employee.accountStatus}
+                onChange={async (change) => {
+                  setSaved(false);
+                  setStatusMessage(undefined);
+                  try {
+                    const updated = "doctorId" in employee
+                      ? await changeEmployeeAccountAction("doctors", employee.doctorId, change)
+                      : await changeEmployeeAccountAction("staff", employee.staffId, change);
+                    if (updated.detail) onSaved(updated.detail);
+                    setStatusMessage(updated.message
+                      ? { text: updated.message, error: true }
+                      : { text: change === "suspend" ? "Account suspended." : "Account reactivated.", error: false });
+                  } catch {
+                    setStatusMessage({ text: "Something went wrong. Please try again.", error: true });
+                  }
+                }}
+              />
+            )}
             <button
               type="button"
               disabled={!employee}
               onClick={() => {
                 setSaved(false);
+                setStatusMessage(undefined);
                 setEditing(true);
               }}
               className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#d7deea] bg-[#f6f8fb] px-4 text-xs font-semibold text-[#243754] hover:bg-[#e5ecf6] disabled:opacity-60"
@@ -158,12 +188,13 @@ export function EmployeeDetailsDialog({
               Edit details
             </button>
             <button
-              type="submit"
+              type="button"
+              onClick={() => dialogRef.current?.close()}
               className="min-h-9 cursor-pointer rounded-md bg-[#142375] px-4 text-xs font-semibold text-white hover:bg-[#243889] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375]"
             >
               Close
             </button>
-          </form>
+          </div>
         </>
       )}
     </dialog>

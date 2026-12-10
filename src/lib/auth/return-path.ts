@@ -9,7 +9,7 @@ export function safeReturnPath(value: unknown): string {
   const url = new URL(value, "https://mhs.local");
   if (
     url.origin !== "https://mhs.local" ||
-    !["/", "/profile", "/admin", "/admin/doctors", "/admin/staff"].includes(
+    !["/", "/profile", "/admin", "/admin/doctors", "/admin/staff", "/admin/patients", "/reception"].includes(
       url.pathname,
     )
   )

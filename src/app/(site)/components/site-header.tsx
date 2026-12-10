@@ -3,17 +3,19 @@ import { Hospital } from "lucide-react";
 import { getRenderSession } from "@/lib/auth/render-session.server";
 import { ApiError } from "@/lib/api/errors";
 import { AccountOptions } from "./account-options";
-import { isActiveAdmin } from "@/lib/auth/policy";
+import { isActiveAdmin, isActiveReceptionist } from "@/lib/auth/policy";
 import { UnavailableAccount } from "@/app/(auth)/components/unavailable-account";
 
 export async function SiteHeader() {
   let authenticated = false;
   let canAdmin = false;
+  let canUseReception = false;
   let unavailable = false;
   try {
     const auth = await getRenderSession();
     authenticated = !!auth;
     canAdmin = isActiveAdmin(auth?.session);
+    canUseReception = isActiveReceptionist(auth?.session);
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     unavailable = true;
@@ -69,7 +71,7 @@ export async function SiteHeader() {
           {unavailable ? (
             <UnavailableAccount />
           ) : authenticated ? (
-            <AccountOptions canAdmin={canAdmin} />
+            <AccountOptions canAdmin={canAdmin} canUseReception={canUseReception} />
           ) : (
             <>
               <Link href="/login" className={navigationLink}>

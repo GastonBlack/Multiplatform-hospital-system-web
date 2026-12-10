@@ -21,3 +21,7 @@ export function isActiveAdmin(session: unknown): boolean {
     session.accountStatus === 2
   );
 }
+
+export function isActiveReceptionist(session: unknown): boolean {
+  return isSession(session) && session.role === "Receptionist" && session.accountStatus === 2;
+}

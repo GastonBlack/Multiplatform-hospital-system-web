@@ -16,6 +16,8 @@ import type {
 import { ApiError } from "@/lib/api/errors";
 import { requireAdmin } from "@/lib/auth/guards.server";
 import { renewalPath } from "@/lib/auth/return-path";
+import { applyAccountChange, isAccountChange } from "@/app/components/account-change.server";
+import type { AccountChange } from "@/features/users/types";
 
 type EmployeeDetailsResult =
   | { data: DoctorDirectoryItem | StaffDirectoryItem; message?: never }
@@ -78,6 +80,25 @@ export async function getEmployeeDetailsAction(
   const { token } = await requireAdmin();
   checkProfile(section, profileId);
   return readDetails(section, token, profileId);
+}
+
+export async function changeEmployeeAccountAction(
+  section: DirectorySection,
+  profileId: string,
+  change: AccountChange,
+) {
+  const auth = await requireAdmin();
+  checkProfile(section, profileId);
+  if (!isAccountChange(change)) notFound();
+
+  const current = await readDetails(section, auth.token, profileId);
+  if (!current.data) return { message: current.message };
+  const returnTo = (await headers()).get("x-mhs-return-path") ?? `/admin/${section}`;
+  const result = await applyAccountChange(auth, current.data.userId, change, returnTo);
+  return {
+    message: result.message,
+    detail: result.refresh ? await readDetails(section, auth.token, profileId) : undefined,
+  };
 }
 
 export async function updateEmployeeDetailsAction(

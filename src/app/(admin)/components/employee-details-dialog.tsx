@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Pencil, UserRound, X } from "lucide-react";
 import { changeEmployeeAccountAction, type getEmployeeDetailsAction } from "../admin/employee-details-action";
-import { AccountStatusActions } from "@/app/components/account-status-actions";
+import { AccountStatusActions, accountChangeMessages } from "@/app/components/account-status-actions";
 import { EmployeeEditForm } from "./employee-edit-form";
 import {
   accountStatusBackgrounds,
@@ -167,7 +167,7 @@ export function EmployeeDetailsDialog({
                     if (updated.detail) onSaved(updated.detail);
                     setStatusMessage(updated.message
                       ? { text: updated.message, error: true }
-                      : { text: change === "suspend" ? "Account suspended." : "Account reactivated.", error: false });
+                      : { text: accountChangeMessages[change], error: false });
                   } catch {
                     setStatusMessage({ text: "Something went wrong. Please try again.", error: true });
                   }

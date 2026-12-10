@@ -8,7 +8,7 @@ import type { AccountChange } from "@/features/users/types";
 import type { Session } from "@/features/auth/types";
 
 export function isAccountChange(value: unknown): value is AccountChange {
-  return value === "suspend" || value === "reactivate";
+  return value === "suspend" || value === "deactivate" || value === "reactivate";
 }
 
 export async function applyAccountChange(
@@ -23,7 +23,11 @@ export async function applyAccountChange(
     returnTo,
     conflictMessage,
   );
-  if (result.refresh && !result.message && change === "suspend" && userId === auth.session.userId) {
+  if (
+    result.refresh && !result.message &&
+    (change === "suspend" || change === "deactivate") &&
+    userId.toLowerCase() === auth.session.userId.toLowerCase()
+  ) {
     await clearTokens();
     redirect("/login?expired=1");
   }

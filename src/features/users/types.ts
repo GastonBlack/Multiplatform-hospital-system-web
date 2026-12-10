@@ -9,4 +9,4 @@ export interface UserProfile {
   accountStatus: AccountStatus;
 }
 
-export type AccountChange = "suspend" | "reactivate";
+export type AccountChange = "suspend" | "deactivate" | "reactivate";

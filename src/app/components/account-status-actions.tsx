@@ -4,6 +4,12 @@ import type { AccountStatus } from "@/features/auth/types";
 import type { AccountChange } from "@/features/users/types";
 import { ConfirmAccountAction } from "./confirm-account-action";
 
+export const accountChangeMessages: Record<AccountChange, string> = {
+  suspend: "Account suspended.",
+  deactivate: "Account deactivated.",
+  reactivate: "Account reactivated.",
+};
+
 export function AccountStatusActions({
   name,
   status,
@@ -23,6 +29,14 @@ export function AccountStatusActions({
           description={`Suspend the account for ${name}? This ends their current sessions. If this is your account, another active administrator must reactivate it.`}
           destructive
           onConfirm={() => onChange("suspend")}
+        />
+      )}
+      {status !== "Deactivated" && (
+        <ConfirmAccountAction
+          label="Deactivate account"
+          description={`Deactivate the account for ${name}? This ends their current sessions and keeps their profile. If this is your account, another active administrator must reactivate it.`}
+          destructive
+          onConfirm={() => onChange("deactivate")}
         />
       )}
       {(status === "Suspended" || status === "Deactivated") && (

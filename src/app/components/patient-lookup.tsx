@@ -6,7 +6,7 @@ import {
   accountStatusBackgrounds,
   accountStatusLabels,
 } from "@/app/(admin)/components/employee-directory-statuses";
-import { AccountStatusActions } from "./account-status-actions";
+import { AccountStatusActions, accountChangeMessages } from "./account-status-actions";
 import { accountButtonClass, ConfirmAccountAction } from "./confirm-account-action";
 import {
   changePatientAccountAction,
@@ -125,7 +125,7 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
                 canReactivate={patient.identityVerifiedAt !== null}
                 onChange={(change) => runChange(
                   () => changePatientAccountAction(patient.nationalIdentificationNumber, patient.userId, change),
-                  change === "suspend" ? "Account suspended." : "Account reactivated.",
+                  accountChangeMessages[change],
                 )}
               />
             ) : patient.identityVerifiedAt === null && (

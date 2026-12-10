@@ -100,6 +100,7 @@ test("actions reject unauthorized roles and inactive sessions before calling pro
   for (const caller of [receptionist, { ...admin, accountStatus: 3 as const }, { ...admin, role: null }, null]) {
     session = caller;
     await assert.rejects(patients.changePatientAccountAction(nationalId, userId, "suspend"), /NOT_FOUND/);
+    await assert.rejects(patients.changePatientAccountAction(nationalId, userId, "deactivate"), /NOT_FOUND/);
   }
   session = { ...receptionist, accountStatus: 4 };
   await assert.rejects(patients.lookupReceptionPatientAction(nationalId), /NOT_FOUND/);
@@ -134,23 +135,46 @@ test("account mutations use user ID and refresh after a patient reactivation con
 
 test("doctor and staff account changes resolve the user ID and reload the profile", async () => {
   for (const section of ["doctors", "staff"] as const) {
-    const before = { userId, accountStatus: "Active" };
-    const after = { ...before, accountStatus: "Suspended" };
-    const requests = backend(Response.json(before), new Response(null, { status: 204 }), Response.json(after));
-    assert.deepEqual((await changeEmployeeAccountAction(section, employeeId, "suspend")).detail, { data: after });
+    for (const [change, accountStatus] of [["suspend", "Suspended"], ["deactivate", "Deactivated"]] as const) {
+      const before = { userId, accountStatus: "Active" };
+      const after = { ...before, accountStatus };
+      const requests = backend(Response.json(before), new Response(null, { status: 204 }), Response.json(after));
+      assert.deepEqual((await changeEmployeeAccountAction(section, employeeId, change)).detail, { data: after });
+      assert.deepEqual(requests, [
+        [`/api/${section}/${employeeId}`, "GET"],
+        [`/api/users/${userId}/${change}`, "POST"],
+        [`/api/${section}/${employeeId}`, "GET"],
+      ]);
+    }
+  }
+});
+
+test("patient deactivation refreshes the result after success or conflict", async () => {
+  const deactivated = { ...patient, accountStatus: 4 };
+  for (const status of [204, 409]) {
+    const requests = backend(new Response(null, { status }), Response.json(deactivated));
+    const result = await patients.changePatientAccountAction(nationalId, userId, "deactivate");
+    assert.deepEqual(result.detail, { patient: deactivated });
+    assert.equal(Boolean(result.message), status === 409);
+    assert.equal(cleared, false);
     assert.deepEqual(requests, [
-      [`/api/${section}/${employeeId}`, "GET"],
-      [`/api/users/${userId}/suspend`, "POST"],
-      [`/api/${section}/${employeeId}`, "GET"],
+      [`/api/users/${userId}/deactivate`, "POST"],
+      [`/api/patients/lookup?nationalIdentificationNumber=${nationalId}`, "GET"],
     ]);
   }
 });
 
-test("self-suspension clears both session cookies through the existing helper and redirects", async () => {
-  const requests = backend(Response.json({ userId: admin.userId }), new Response(null, { status: 204 }));
-  await assert.rejects(changeEmployeeAccountAction("staff", employeeId, "suspend"), /REDIRECT:\/login\?expired=1/);
-  assert.equal(cleared, true);
-  assert.equal(requests.length, 2);
+test("successful self-suspension or self-deactivation clears the session and redirects before reload", async () => {
+  for (const change of ["suspend", "deactivate"] as const) {
+    cleared = false;
+    const requests = backend(Response.json({ userId: admin.userId }), new Response(null, { status: 204 }));
+    await assert.rejects(changeEmployeeAccountAction("staff", employeeId, change), /REDIRECT:\/login\?expired=1/);
+    assert.equal(cleared, true);
+    assert.deepEqual(requests, [
+      [`/api/staff/${employeeId}`, "GET"],
+      [`/api/users/${admin.userId}/${change}`, "POST"],
+    ]);
+  }
 });
 
 test("401 renews the session and 403 and 404 produce safe, specific messages", async () => {

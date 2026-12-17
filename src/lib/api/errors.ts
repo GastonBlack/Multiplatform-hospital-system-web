@@ -32,6 +32,9 @@ export function parseApiError(status: number, body: unknown): ApiError {
     "Email is already registered.",
     "Identification number is already registered.",
     "Medical license number is already registered.",
+    "Only future availability can be changed.",
+    "This change would invalidate a scheduled appointment.",
+    "Availability periods cannot overlap.",
   ];
   const conflict =
     body &&

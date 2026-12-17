@@ -25,3 +25,11 @@ export function isActiveAdmin(session: unknown): boolean {
 export function isActiveReceptionist(session: unknown): boolean {
   return isSession(session) && session.role === "Receptionist" && session.accountStatus === 2;
 }
+
+export function isActiveDoctor(session: unknown): boolean {
+  return isSession(session) && session.profileType === 2 && session.accountStatus === 2;
+}
+
+export function isActivePatient(session: unknown): boolean {
+  return isSession(session) && session.profileType === 1 && session.accountStatus === 2;
+}

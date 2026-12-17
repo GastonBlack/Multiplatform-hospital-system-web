@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { api } from "../src/lib/api/client.server";
 import { ApiError, parseApiError } from "../src/lib/api/errors";
 import { login } from "../src/features/auth/api.server";
+import { listMyAppointments } from "../src/features/scheduling/api.server";
 import { loginValues, validateForm } from "../src/app/(auth)/validation";
 
 const originalFetch = globalThis.fetch;
@@ -11,6 +12,19 @@ afterEach(() => {
   globalThis.fetch = originalFetch;
   if (originalBase === undefined) delete process.env.API_BASE_URL;
   else process.env.API_BASE_URL = originalBase;
+});
+
+test("patient appointment requests omit the date unless a day was selected", async () => {
+  process.env.API_BASE_URL = "https://hospital.test";
+  const paths: string[] = [];
+  globalThis.fetch = async (input) => {
+    const url = new URL(String(input));
+    paths.push(url.pathname + url.search);
+    return Response.json([]);
+  };
+  await listMyAppointments("patient-token");
+  await listMyAppointments("patient-token", "2026-12-18");
+  assert.deepEqual(paths, ["/api/appointments/me", "/api/appointments/me?date=2026-12-18"]);
 });
 
 test("ValidationProblemDetails fields are normalized and preserved", () => {

@@ -3,19 +3,23 @@ import { Hospital } from "lucide-react";
 import { getRenderSession } from "@/lib/auth/render-session.server";
 import { ApiError } from "@/lib/api/errors";
 import { AccountOptions } from "./account-options";
-import { isActiveAdmin, isActiveReceptionist } from "@/lib/auth/policy";
+import { isActiveAdmin, isActiveDoctor, isActivePatient, isActiveReceptionist } from "@/lib/auth/policy";
 import { UnavailableAccount } from "@/app/(auth)/components/unavailable-account";
 
 export async function SiteHeader() {
   let authenticated = false;
   let canAdmin = false;
   let canUseReception = false;
+  let canBook = false;
+  let canUseAgenda = false;
   let unavailable = false;
   try {
     const auth = await getRenderSession();
     authenticated = !!auth;
     canAdmin = isActiveAdmin(auth?.session);
     canUseReception = isActiveReceptionist(auth?.session);
+    canBook = isActivePatient(auth?.session);
+    canUseAgenda = isActiveDoctor(auth?.session);
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     unavailable = true;
@@ -50,14 +54,13 @@ export async function SiteHeader() {
           <Link href="/" className={`${navigationLink} text-lg font-bold`}>
             Home
           </Link>
-          <button
-            type="button"
-            disabled
-            title="Coming soon"
-            className={`${navigationLink} cursor-not-allowed text-sm opacity-60`}
-          >
-            Book an appointment
-          </button>
+          {canBook && (
+            <>
+              <Link href="/appointments/book" className={`${navigationLink} text-sm`}>Book an appointment</Link>
+              <Link href="/appointments" className={`${navigationLink} text-sm`}>My appointments</Link>
+            </>
+          )}
+          {canUseAgenda && <Link href="/doctor/agenda" className={`${navigationLink} text-sm`}>Doctor agenda</Link>}
           <button
             type="button"
             disabled

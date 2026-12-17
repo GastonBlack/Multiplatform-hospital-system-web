@@ -1,5 +1,7 @@
 "use client";
 
+import { DoctorSpecialties } from "./doctor-specialties";
+
 import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Pencil, UserRound, X } from "lucide-react";
 import { changeEmployeeAccountAction, type getEmployeeDetailsAction } from "../admin/employee-details-action";
@@ -151,6 +153,7 @@ export function EmployeeDetailsDialog({
                 ))}
               </dl>
             )}
+            {employee && "doctorId" in employee && <DoctorSpecialties key={employee.doctorId} doctorId={employee.doctorId} />}
           </div>
           <div className="flex flex-wrap justify-end gap-2 border-t border-[#dce2ec] px-5 py-4">
             {employee && (

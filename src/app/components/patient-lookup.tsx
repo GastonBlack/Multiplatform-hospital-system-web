@@ -84,7 +84,7 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
             required
             pattern="[0-9]{8}"
             aria-describedby={`${inputId}-hint`}
-            className="min-h-10 w-40 rounded-md border border-[#aebcd1] bg-white px-3 text-sm text-[#242424] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375]"
+            className="min-h-10 w-40 rounded-md border border-[#aebcd1] bg-white px-3 text-sm text-[#242424] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a]"
           />
           <button type="submit" disabled={pending} className={accountButtonClass}>
             {pending ? "Searching…" : "Find patient"}

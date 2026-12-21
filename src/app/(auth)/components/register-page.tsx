@@ -9,7 +9,7 @@ export function RegisterPageView({ today }: { today: string }) {
         <Link
           href="/"
           aria-label="Back to home"
-          className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-[#626a78] hover:text-[#142375] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#142375]"
+          className="inline-flex items-center gap-1 self-start text-[11px] font-medium text-[#626a78] hover:text-[#479e9a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a]"
         >
           <ChevronLeft aria-hidden="true" size={17} strokeWidth={1.8} />
           Home

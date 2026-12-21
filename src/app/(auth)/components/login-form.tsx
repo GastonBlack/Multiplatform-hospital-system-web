@@ -198,7 +198,7 @@ export function LoginForm() {
                   name="rememberMe"
                   className="peer sr-only"
                 />
-                <div className="flex size-[18px] items-center justify-center rounded-xs border border-[#737986] bg-white transition-colors peer-checked:border-[#242424] peer-checked:bg-[#242424] peer-checked:[&_svg]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#142375]">
+                <div className="flex size-[18px] items-center justify-center rounded-xs border border-[#737986] bg-white transition-colors peer-checked:border-[#242424] peer-checked:bg-[#242424] peer-checked:[&_svg]:opacity-100 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#479e9a]">
                   <Check
                     aria-hidden="true"
                     className="size-3.5 text-white stroke-[3] opacity-0"

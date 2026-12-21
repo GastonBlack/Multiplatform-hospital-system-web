@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { CalendarDays, Clock3, Stethoscope } from "lucide-react";
 import { accountRequestError } from "@/app/components/account-change.server";
 import { schedulingField, schedulingPanel } from "@/app/components/scheduling-styles";
@@ -9,7 +9,7 @@ import { requirePatient } from "@/lib/auth/guards.server";
 import { byStartTime, hospitalTime, hospitalZone, isHospitalDate } from "@/lib/hospital-time";
 
 const statusClass = {
-  Scheduled: "bg-blue-100 text-blue-900",
+  Scheduled: "bg-[#d9f0ee] text-[#1f5c59]",
   Completed: "bg-emerald-100 text-emerald-900",
   Cancelled: "bg-red-100 text-red-900",
 };
@@ -26,7 +26,7 @@ function AppointmentCard({ appointment }: { appointment: PatientAppointment }) {
   return (
     <article className="grid h-full content-start gap-4 rounded-xl border border-slate-200 bg-white p-4 text-slate-900 shadow-sm sm:p-5">
       <header className="flex items-start gap-3">
-        <div aria-hidden="true" className="grid min-w-13 shrink-0 place-items-center rounded-lg bg-[#eef3fa] px-2 py-2 text-[#142375]">
+        <div aria-hidden="true" className="grid min-w-13 shrink-0 place-items-center rounded-lg bg-[#edf7f6] px-2 py-2 text-[#479e9a]">
           <span className="text-xs font-semibold uppercase">{monthName.format(start)}</span>
           <span className="text-xl font-bold leading-tight tabular-nums">{dayNumber.format(start)}</span>
         </div>
@@ -39,8 +39,8 @@ function AppointmentCard({ appointment }: { appointment: PatientAppointment }) {
         </div>
       </header>
       <div className="grid gap-2.5 border-t border-slate-100 pt-3 text-sm text-slate-700">
-        <p className="flex items-center gap-2"><Stethoscope size={17} className="shrink-0 text-[#142375]" aria-hidden /> {appointment.doctorFirstName} {appointment.doctorLastName}</p>
-        <p className="flex items-center gap-2 font-semibold"><Clock3 size={17} className="shrink-0 text-[#142375]" aria-hidden />
+        <p className="flex items-center gap-2"><Stethoscope size={17} className="shrink-0 text-[#479e9a]" aria-hidden /> {appointment.doctorFirstName} {appointment.doctorLastName}</p>
+        <p className="flex items-center gap-2 font-semibold"><Clock3 size={17} className="shrink-0 text-[#479e9a]" aria-hidden />
           <span><time dateTime={appointment.startTime}>{hospitalTime(appointment.startTime)}</time>–<time dateTime={appointment.endTime}>{hospitalTime(appointment.endTime)}</time> <span className="font-normal text-slate-600">· Montevideo</span></span>
         </p>
         {appointment.cancellationReason && (
@@ -70,20 +70,20 @@ export default async function MyAppointmentsPage({ searchParams }: { searchParam
     <div className="mx-auto grid max-w-4xl gap-5 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-slate-900">My appointments</h1>
-        <Link className="rounded-lg bg-[#142375] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#263889]" href="/appointments/book">Book an appointment</Link>
+        <Link className="rounded-lg bg-[#479e9a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#287a77]" href="/appointments/book">Book an appointment</Link>
       </header>
       <form key={date ?? "all"} action="/appointments" className={schedulingPanel}>
         <div className="flex flex-wrap items-end gap-3">
           <label className="grid gap-1 text-sm font-medium text-slate-700">Filter by date
             <input type="date" name="date" defaultValue={date} required className={schedulingField} />
           </label>
-          <button type="submit" className="min-h-10 rounded-md border border-[#c8d2e2] px-4 text-sm font-semibold text-[#142375] hover:bg-[#eef3fa]">Apply filter</button>
-          {date && <Link href="/appointments" className="inline-flex min-h-10 items-center px-2 text-sm font-semibold text-[#142375] underline">Clear filter</Link>}
+          <button type="submit" className="min-h-10 rounded-md border border-[#c8d2e2] px-4 text-sm font-semibold text-[#479e9a] hover:bg-[#edf7f6]">Apply filter</button>
+          {date && <Link href="/appointments" className="inline-flex min-h-10 items-center px-2 text-sm font-semibold text-[#479e9a] underline">Clear filter</Link>}
         </div>
       </form>
       <section className="grid gap-3" aria-labelledby="appointments-heading">
         <h2 id="appointments-heading" className="flex items-center gap-2 text-base font-semibold text-slate-900">
-          <CalendarDays size={18} className="text-[#142375]" aria-hidden />
+          <CalendarDays size={18} className="text-[#479e9a]" aria-hidden />
           {date ? appointmentDate.format(new Date(date + "T12:00:00Z")) : "All appointments"}
         </h2>
         {error ? <p role="alert" className={schedulingPanel + " text-red-700"}>{error}</p> : (

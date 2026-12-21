@@ -100,7 +100,7 @@ export function EmployeeDetailsDialog({
     >
       <header className="flex items-center justify-between gap-4 border-b border-[#dce2ec] px-5 py-4">
         <div className="flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#eef1fb] text-[#142375]">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#edf7f6] text-[#479e9a]">
             <UserRound size={18} strokeWidth={1.6} aria-hidden="true" />
           </span>
           <h2 id={titleId} className="text-base font-semibold text-[#243754]">
@@ -193,7 +193,7 @@ export function EmployeeDetailsDialog({
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
-              className="min-h-9 cursor-pointer rounded-md bg-[#142375] px-4 text-xs font-semibold text-white hover:bg-[#243889] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375]"
+              className="min-h-9 cursor-pointer rounded-md bg-[#479e9a] px-4 text-xs font-semibold text-white hover:bg-[#287a77] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a]"
             >
               Close
             </button>

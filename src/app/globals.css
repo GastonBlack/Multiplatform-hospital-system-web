@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 @layer base {
   *,
@@ -34,7 +34,7 @@
 }
 
 :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="submit"]):not([type="button"]), textarea):focus-visible {
-  box-shadow: 0 1px 0 #142375;
+  box-shadow: 0 1px 0 #479e9a;
 }
 
 :where(a[href], button, summary, [role="button"]):not(:disabled):not([aria-disabled="true"]) {

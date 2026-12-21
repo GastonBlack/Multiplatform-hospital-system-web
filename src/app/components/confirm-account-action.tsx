@@ -3,7 +3,7 @@
 import { useId, useRef, useTransition } from "react";
 
 export const accountButtonClass =
-  "min-h-9 cursor-pointer rounded-md border border-[#c8d2e2] bg-white px-4 py-2 text-sm font-semibold text-[#243754] hover:bg-[#e5ecf6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375] disabled:cursor-wait disabled:opacity-60";
+  "min-h-9 cursor-pointer rounded-md border border-[#c8d2e2] bg-white px-4 py-2 text-sm font-semibold text-[#243754] hover:bg-[#e5ecf6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60";
 
 export function ConfirmAccountAction({
   label,

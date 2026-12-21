@@ -49,7 +49,7 @@ export function SessionRenewal({ returnTo }: { returnTo: string }) {
         <>
           <p role="alert">{message}</p>
           <button
-            className="cursor-pointer bg-[#142375] px-4 py-3 font-bold text-white"
+            className="cursor-pointer bg-[#479e9a] px-4 py-3 font-bold text-white"
             onClick={() => {
               setMessage(undefined);
               setAttempt((value) => value + 1);
@@ -57,7 +57,7 @@ export function SessionRenewal({ returnTo }: { returnTo: string }) {
           >
             Try again
           </button>
-          <Link href="/login" className="font-semibold text-[#142375]">
+          <Link href="/login" className="font-semibold text-[#479e9a]">
             Sign in
           </Link>
         </>

@@ -122,7 +122,7 @@ export function EmployeeEditForm({
         <button type="button" disabled={pending} onClick={onCancel} className="min-h-9 cursor-pointer rounded-md border border-[#d7deea] px-4 text-xs font-semibold text-[#243754] disabled:opacity-60">
           Cancel
         </button>
-        <button type="submit" disabled={pending} className="min-h-9 cursor-pointer rounded-md bg-[#142375] px-4 text-xs font-semibold text-white hover:bg-[#243889] disabled:opacity-60">
+        <button type="submit" disabled={pending} className="min-h-9 cursor-pointer rounded-md bg-[#479e9a] px-4 text-xs font-semibold text-white hover:bg-[#287a77] disabled:opacity-60">
           {pending ? "Saving…" : "Save changes"}
         </button>
       </div>

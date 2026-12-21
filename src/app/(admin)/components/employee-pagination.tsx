@@ -53,7 +53,7 @@ export function EmployeePagination({
               aria-label={`Page ${page}`}
               aria-current={data?.page === page ? "page" : undefined}
               onClick={() => onPage(page)}
-              className={`grid size-8 cursor-pointer place-items-center rounded-md ${data?.page === page ? "bg-[#142375] font-semibold text-white shadow-sm" : "hover:bg-[#e1e8f3]"} disabled:opacity-50`}
+              className={`grid size-8 cursor-pointer place-items-center rounded-md ${data?.page === page ? "bg-[#479e9a] font-semibold text-white shadow-sm" : "hover:bg-[#e1e8f3]"} disabled:opacity-50`}
             >
               {page}
             </button>

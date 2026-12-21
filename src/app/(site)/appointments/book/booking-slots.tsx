@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
@@ -40,7 +40,7 @@ export function BookingSlots({ specialtyId, specialtyName, date, doctorId, group
         <h2 className="font-semibold text-emerald-800">Appointment booked</h2>
         <p>{appointment.medicalSpecialtyName} with {appointment.doctorFirstName} {appointment.doctorLastName}</p>
         <p>{date} · {hospitalTime(appointment.startTime)}–{hospitalTime(appointment.endTime)} · {appointment.status}</p>
-        <Link className="font-semibold text-[#142375] underline" href="/appointments">View my appointments</Link>
+        <Link className="font-semibold text-[#479e9a] underline" href="/appointments">View my appointments</Link>
       </section>
     );
   }
@@ -62,7 +62,7 @@ export function BookingSlots({ specialtyId, specialtyName, date, doctorId, group
         <form action={submit} className="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-4">
           <input type="hidden" name="slot" value={choice} />
           <button type="button" className={accountButtonClass} disabled={pending} onClick={() => setReview(false)}>Back to times</button>
-          <button type="submit" disabled={pending} className="rounded-lg bg-[#142375] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#263889] disabled:opacity-60">{pending ? "Booking…" : "Confirm booking"}</button>
+          <button type="submit" disabled={pending} className="rounded-lg bg-[#479e9a] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#287a77] disabled:opacity-60">{pending ? "Booking…" : "Confirm booking"}</button>
         </form>
       </section>
     );
@@ -93,8 +93,8 @@ export function BookingSlots({ specialtyId, specialtyName, date, doctorId, group
                   return (
                     <label key={slot.startTime} className={`flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold ${booked
                       ? "cursor-not-allowed border-red-300 bg-red-50 text-red-800"
-                      : "cursor-pointer border-blue-200 text-[#142375] hover:bg-blue-50 has-checked:border-[#142375] has-checked:bg-blue-100 has-focus-visible:outline-2 has-focus-visible:outline-offset-2"}`}>
-                      <input className="accent-[#142375]" type="radio" name="slot" value={value} checked={selectable && choice === value} onChange={(event) => setChoice(event.target.value)} disabled={!selectable} required={selectable} />
+                      : "cursor-pointer border-[#bde4e1] text-[#479e9a] hover:bg-[#effafa] has-checked:border-[#479e9a] has-checked:bg-[#d9f0ee] has-focus-visible:outline-2 has-focus-visible:outline-offset-2"}`}>
+                      <input className="accent-[#479e9a]" type="radio" name="slot" value={value} checked={selectable && choice === value} onChange={(event) => setChoice(event.target.value)} disabled={!selectable} required={selectable} />
                       <span className="sr-only">{doctor.firstName} {doctor.lastName}, </span>
                       {hospitalTime(slot.startTime)}
                       {booked && <span className="text-xs">Booked</span>}

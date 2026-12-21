@@ -167,7 +167,7 @@ export function EmployeeFilters({
         <div className="col-span-full flex items-center gap-3 border-t border-[#ccd7e7] pt-4">
           <button
             type="submit"
-            className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#aebfd9] bg-white px-4 text-xs font-semibold text-[#142375] shadow-sm hover:bg-[#f5f8fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375] disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#aebfd9] bg-white px-4 text-xs font-semibold text-[#479e9a] shadow-sm hover:bg-[#f5f8fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60"
           >
             <Search aria-hidden="true" size={15} />
             {pending ? "Loading..." : "Search"}

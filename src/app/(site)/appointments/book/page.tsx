@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import { readScheduling } from "@/app/components/scheduling-read.server";
 import { schedulingField } from "@/app/components/scheduling-styles";
@@ -9,7 +9,7 @@ import { BookingCalendar } from "./booking-calendar";
 import { BookingSlots } from "./booking-slots";
 
 const path = "/appointments/book";
-const primary = "w-fit rounded-lg bg-[#142375] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#263889]";
+const primary = "w-fit rounded-lg bg-[#479e9a] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#287a77]";
 
 export default async function BookAppointmentPage({ searchParams }: {
   searchParams: Promise<{ medicalSpecialtyId?: string; doctorId?: string; month?: string; date?: string }>;
@@ -50,19 +50,19 @@ export default async function BookAppointmentPage({ searchParams }: {
   return (
     <div className="mx-auto max-w-3xl py-8">
       <section className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <header className="bg-[#142375] px-5 py-5 text-white sm:px-8">
+        <header className="bg-[#479e9a] px-5 py-5 text-white sm:px-8">
           <div className="flex items-center gap-4">
-            <Link href={backHref} prefetch={false} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#142375] hover:bg-slate-100"><ArrowLeft size={19} /></Link>
+            <Link href={backHref} prefetch={false} aria-label="Back" className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[#479e9a] hover:bg-slate-100"><ArrowLeft size={19} /></Link>
             <div>
               <h1 className="text-xl font-bold sm:text-2xl">Book an appointment</h1>
-              <p className="mt-1 text-sm text-blue-100 group-has-[[data-booking-review]]:hidden">Step {step} of 4 · {step === 1 ? "Choose a specialty" : step === 2 ? "Choose a date" : "Choose a time"}</p>
-              <p className="mt-1 hidden text-sm text-blue-100 group-has-[[data-booking-review]]:block">Step 4 of 4 · Confirm booking</p>
+              <p className="mt-1 text-sm text-[#d9f0ee] group-has-[[data-booking-review]]:hidden">Step {step} of 4 · {step === 1 ? "Choose a specialty" : step === 2 ? "Choose a date" : "Choose a time"}</p>
+              <p className="mt-1 hidden text-sm text-[#d9f0ee] group-has-[[data-booking-review]]:block">Step 4 of 4 · Confirm booking</p>
             </div>
           </div>
         </header>
-        <div className="grid grid-cols-4 gap-1 bg-blue-100" aria-hidden="true">
-          {[1, 2, 3].map((number) => <span key={number} className={`h-1 ${number <= step ? "bg-blue-600" : ""}`} />)}
-          <span className="h-1 group-has-[[data-booking-review]]:bg-blue-600" />
+        <div className="grid grid-cols-4 gap-1 bg-[#d9f0ee]" aria-hidden="true">
+          {[1, 2, 3].map((number) => <span key={number} className={`h-1 ${number <= step ? "bg-[#479e9a]" : ""}`} />)}
+          <span className="h-1 group-has-[[data-booking-review]]:bg-[#479e9a]" />
         </div>
         <div className="grid gap-5 p-5 sm:p-8">
           {specialties.error && <p role="alert" className="text-red-700">{specialties.error}</p>}
@@ -95,7 +95,7 @@ export default async function BookAppointmentPage({ searchParams }: {
             </form>
           )}
           {step > 1 && specialty && (
-            <div className="flex gap-3 rounded-xl bg-[#eef3fa] p-4 text-sm text-[#243754]">
+            <div className="flex gap-3 rounded-xl bg-[#edf7f6] p-4 text-sm text-[#243754]">
               <CalendarDays size={20} className="shrink-0" aria-hidden />
               <div>
                 <p className="font-semibold">{specialty.name}{preferred ? " · " + preferred.firstName + " " + preferred.lastName : ""}</p>

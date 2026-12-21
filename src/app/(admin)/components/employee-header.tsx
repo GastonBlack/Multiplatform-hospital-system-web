@@ -29,7 +29,7 @@ export function EmployeeHeader({
   return (
     <div className="rounded-xl border border-[#d8dfeb] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.04)] sm:p-5">
       <header className="flex items-center gap-4">
-        <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#eef1fb] text-[#142375]">
+        <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#edf7f6] text-[#479e9a]">
           <Icon aria-hidden="true" size={24} strokeWidth={1.6} />
         </div>
         <h1 className="text-3xl font-semibold tracking-[-0.04em]">{title}</h1>
@@ -45,7 +45,7 @@ export function EmployeeHeader({
           onClick={onToggle}
           aria-expanded={registrationOpen}
           aria-controls={doctors ? "doctor-registration" : "staff-registration"}
-          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-[#142375] px-4 text-xs font-semibold text-white shadow-sm hover:bg-[#243889] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-md bg-[#479e9a] px-4 text-xs font-semibold text-white shadow-sm hover:bg-[#287a77] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {registrationOpen ? (
             <ArrowLeft aria-hidden="true" size={16} />

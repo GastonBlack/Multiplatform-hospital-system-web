@@ -159,7 +159,7 @@ export function EmployeeTable({
                         event.stopPropagation();
                         void viewDetails(profileId);
                       }}
-                      className="cursor-pointer rounded-md bg-[#e5ecf6] px-3 py-2 font-semibold text-[#243754] hover:bg-[#dce7f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142375] disabled:cursor-wait aria-disabled:cursor-wait"
+                      className="cursor-pointer rounded-md bg-[#e5ecf6] px-3 py-2 font-semibold text-[#243754] hover:bg-[#dce7f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait aria-disabled:cursor-wait"
                     >
                       View details
                     </button>

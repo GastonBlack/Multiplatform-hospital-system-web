@@ -18,7 +18,7 @@ export function LoginPageView({
           <Link
             href="/"
             aria-label="Back to home"
-            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#626a78] hover:text-[#142375] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#142375]"
+            className="inline-flex items-center gap-1 text-[11px] font-medium text-[#626a78] hover:text-[#479e9a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a]"
           >
             <ChevronLeft aria-hidden="true" size={17} strokeWidth={1.8} />
             Home
@@ -28,7 +28,7 @@ export function LoginPageView({
         {expired && (
           <p
             role="status"
-            className="mt-5 border-l-2 border-[#142375] bg-[#f3f5fc] px-4 py-3 text-xs leading-5 text-[#536078]"
+            className="mt-5 border-l-2 border-[#479e9a] bg-[#f1f8f7] px-4 py-3 text-xs leading-5 text-[#536078]"
           >
             Your session has expired. Please sign in again.
           </p>

@@ -26,7 +26,7 @@ export async function SiteHeader() {
   }
 
   const navigationLink =
-    "relative inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#142375] after:transition-transform hover:after:scale-x-100 focus-visible:after:scale-x-100";
+    "relative inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:after:scale-x-100 focus-visible:after:scale-x-100";
 
   return (
     <header className="relative z-10 mx-auto w-[calc(100%-32px)] rounded-b-sm border border-t-0 border-[#e7e9ee] bg-white px-4 shadow-[0_8px_24px_rgba(36,36,36,0.12)] lg:w-[70%] lg:px-6">
@@ -38,7 +38,7 @@ export async function SiteHeader() {
         >
           <Hospital
             aria-hidden="true"
-            className="size-10 shrink-0 fill-[#142375] text-white"
+            className="size-10 shrink-0 fill-[#479e9a] text-white"
           />
           <span>
             MHS

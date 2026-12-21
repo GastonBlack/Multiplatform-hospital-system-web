@@ -4,7 +4,7 @@ export function AdminSection({
   title: string;
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-[#e7e9ee] bg-white p-7">
+    <section className="flex flex-col items-center gap-4 rounded-xl border border-[#c8d2df] bg-white p-7 text-center shadow-sm">
       <p className="text-[11px] font-semibold tracking-[0.1em] text-[#626a78]">
         ADMINISTRATION
       </p>

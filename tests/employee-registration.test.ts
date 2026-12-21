@@ -214,8 +214,8 @@ test("doctor registration rejects invalid identifiers, lengths, emails and non-t
 
 test("active backend-validated Administrator registers a doctor and receives only safe confirmation", async () => {
   backend();
-  assert.ok(await DoctorsPage());
-  assert.ok(await StaffPage());
+  assert.ok(await DoctorsPage({}));
+  assert.ok(await StaffPage({}));
   const result = await registerDoctorAction({}, form());
   assert.deepEqual(result, {
     success: true,
@@ -239,15 +239,15 @@ test("registration action rejects missing sessions, every non-admin role and ina
     ...[1, 3, 4].map((accountStatus) => ({ ...administrator, accountStatus })),
   ]) {
     backend(value);
-    await assert.rejects(DoctorsPage(), /NOT_FOUND/);
-    await assert.rejects(StaffPage(), /NOT_FOUND/);
+    await assert.rejects(DoctorsPage({}), /NOT_FOUND/);
+    await assert.rejects(StaffPage({}), /NOT_FOUND/);
     await assert.rejects(registerDoctorAction({}, form()), /NOT_FOUND/);
     assert.equal(posted.length, 0);
   }
   backend();
   accessToken = undefined;
-  await assert.rejects(DoctorsPage(), /NOT_FOUND/);
-  await assert.rejects(StaffPage(), /NOT_FOUND/);
+  await assert.rejects(DoctorsPage({}), /NOT_FOUND/);
+  await assert.rejects(StaffPage({}), /NOT_FOUND/);
   await assert.rejects(registerDoctorAction({}, form()), /NOT_FOUND/);
   assert.equal(posted.length, 0);
 });

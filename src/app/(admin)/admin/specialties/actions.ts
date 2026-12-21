@@ -26,6 +26,18 @@ export async function saveSpecialty(id: string | null, _state: SchedulingState, 
   return { notice: id ? "Specialty updated." : "Specialty created." };
 }
 
+export async function deleteSpecialty(id: string, name: string): Promise<SchedulingState> {
+  const { token } = await requireAdmin();
+  if (!isAccountTarget(id) || !name.trim()) return { error: "Invalid specialty." };
+  try {
+    await updateSpecialty(token, id, { name: name.trim(), isActive: false });
+  } catch (error) {
+    return { error: accountRequestError(error, path, "This specialty could not be found.") };
+  }
+  revalidatePath(path);
+  return { notice: "Specialty deleted." };
+}
+
 export async function getDoctorSpecialties(doctorId: string) {
   const { token } = await requireAdmin();
   if (!isAccountTarget(doctorId)) return { error: "Invalid doctor." };

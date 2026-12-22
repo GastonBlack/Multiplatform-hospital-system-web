@@ -43,7 +43,7 @@ export async function SiteHeader() {
           <span>
             MHS
             <small className="block text-[10px] font-normal tracking-normal text-[#626a78] max-[1280px]:hidden">
-              Multiplatform Hospital System
+              Your trusted hospital
             </small>
           </span>
         </Link>
@@ -61,14 +61,6 @@ export async function SiteHeader() {
             </>
           )}
           {canUseAgenda && <Link href="/doctor/agenda" className={`${navigationLink} text-sm`}>Doctor agenda</Link>}
-          <button
-            type="button"
-            disabled
-            title="Coming soon"
-            className={`${navigationLink} cursor-not-allowed text-sm opacity-60`}
-          >
-            Medical history
-          </button>
         </nav>
         <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-1 text-xs lg:col-start-3">
           {unavailable ? (

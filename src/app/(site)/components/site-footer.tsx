@@ -32,6 +32,7 @@ export function SiteFooter() {
               <Hospital size={34} strokeWidth={1.7} className="shrink-0 text-[#479e9a] transition-transform group-hover:scale-105" aria-hidden="true" />
               MHS
             </Link>
+            <p className="mb-7 max-w-xs text-[13px] leading-relaxed text-[#626a78]">Your trusted hospital.</p>
 
             <nav aria-label="Hospital information" className="grid grid-cols-2 gap-6">
               {navigationColumns.map((column) => (
@@ -81,7 +82,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-slate-200 pt-7 text-[13px] font-medium">
-          <p>© {new Date().getFullYear()} Multiplatform Hospital System</p>
+          <p>© {new Date().getFullYear()} MHS Hospital</p>
           <Link href="/#home-title" className={linkClass}>Back to Top</Link>
         </div>
       </div>

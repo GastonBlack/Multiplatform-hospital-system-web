@@ -66,7 +66,7 @@ export async function SiteHeader() {
           {unavailable ? (
             <UnavailableAccount />
           ) : authenticated ? (
-            <AccountOptions canAdmin={canAdmin} canUseReception={canUseReception} />
+            <AccountOptions canAdmin={canAdmin} canUseReception={canUseReception} canPatient={canBook} canUseDoctor={canUseAgenda} />
           ) : (
             <>
               <Link href="/login" className={navigationLink}>

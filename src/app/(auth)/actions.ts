@@ -15,6 +15,8 @@ import {
 import { resolveSessionTokens } from "@/lib/auth/renewal.server";
 import { getRenderSession } from "@/lib/auth/render-session.server";
 import { ApiError } from "@/lib/api/errors";
+import { getValidatedSession } from "@/features/auth/api.server";
+import { isActivePatient } from "@/lib/auth/policy";
 import { loginValues, validateForm } from "./validation";
 import type { FormState } from "./types";
 
@@ -43,12 +45,14 @@ export async function loginAction(
     if (!(error instanceof ApiError)) throw error;
     return failure(error);
   }
-  if (auth) redirect("/profile");
+  if (auth) redirect(isActivePatient(auth.session) ? "/portal" : "/profile");
   const { values, errors } = validateForm(data, false);
   if (Object.keys(errors).length)
     return { errors, message: "Please check the highlighted fields." };
+  let patient = false;
   try {
     const response = await login(loginValues(values));
+    patient = isActivePatient(await getValidatedSession(response.accessToken));
     await saveTokens(response);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -56,7 +60,7 @@ export async function loginAction(
     }
     return failure(error);
   }
-  redirect("/profile");
+  redirect(patient ? "/portal" : "/profile");
 }
 
 export async function registerAction(

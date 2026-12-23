@@ -45,6 +45,10 @@
   :where(a[href], button, summary, [role="button"]):not(:disabled):not([aria-disabled="true"]):hover {
     scale: 1.01;
   }
+
+  nav[aria-label="Patient portal"] a[href]:hover {
+    scale: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

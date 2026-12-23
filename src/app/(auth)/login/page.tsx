@@ -2,6 +2,7 @@ import { LoginPageView } from "../components/login-page";
 import { redirect } from "next/navigation";
 import { getRenderSession } from "@/lib/auth/render-session.server";
 import { ApiError } from "@/lib/api/errors";
+import { isActivePatient } from "@/lib/auth/policy";
 
 export const metadata = { title: "Sign in" };
 
@@ -13,7 +14,8 @@ export default async function LoginPage({
   const { expired } = await searchParams;
   let unavailable = false;
   try {
-    if (await getRenderSession("/profile")) redirect("/profile");
+    const auth = await getRenderSession("/profile");
+    if (auth) redirect(isActivePatient(auth.session) ? "/portal" : "/profile");
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     unavailable = true;

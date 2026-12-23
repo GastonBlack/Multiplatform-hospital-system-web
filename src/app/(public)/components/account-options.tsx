@@ -2,10 +2,10 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { ChevronDown, ClipboardCheck, LogOut, UserRound, ShieldCheck } from "lucide-react";
+import { CalendarDays, ChevronDown, ClipboardCheck, LogOut, Stethoscope, UserRound, ShieldCheck } from "lucide-react";
 import { logoutAction } from "@/app/(auth)/actions";
 
-export function AccountOptions({ canAdmin, canUseReception }: { canAdmin: boolean; canUseReception: boolean }) {
+export function AccountOptions({ canAdmin, canUseReception, canPatient, canUseDoctor }: { canAdmin: boolean; canUseReception: boolean; canPatient: boolean; canUseDoctor: boolean }) {
   const [state, action, pending] = useActionState(logoutAction, {});
   const dropdownRef = useRef<HTMLDetailsElement>(null);
 
@@ -56,6 +56,11 @@ export function AccountOptions({ canAdmin, canUseReception }: { canAdmin: boolea
         >
           <UserRound aria-hidden="true" size={16} /> My profile
         </Link>
+        {canPatient && (
+          <Link href="/portal" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
+            <CalendarDays aria-hidden="true" size={16} /> Patient portal
+          </Link>
+        )}
         {canAdmin && (
           <Link href="/admin" prefetch={false} onClick={closeDropdown} className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f6f7fb] hover:after:scale-x-100 focus-visible:after:scale-x-100">
             <ShieldCheck aria-hidden="true" size={16} /> Go to admin panel
@@ -64,6 +69,11 @@ export function AccountOptions({ canAdmin, canUseReception }: { canAdmin: boolea
         {canUseReception && (
           <Link href="/reception" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
             <ClipboardCheck aria-hidden="true" size={16} /> Reception
+          </Link>
+        )}
+        {canUseDoctor && (
+          <Link href="/doctor" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
+            <Stethoscope aria-hidden="true" size={16} /> Doctor portal
           </Link>
         )}
         <form action={action}>

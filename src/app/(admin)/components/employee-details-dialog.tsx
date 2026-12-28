@@ -73,7 +73,7 @@ export function EmployeeDetailsDialog({
       ref={dialogRef}
       {...{ closedby: saving ? "none" : "any" }}
       aria-labelledby={titleId}
-      className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-xl border border-[#c8d2e2] bg-white p-0 text-[#242424] shadow-[0_12px_40px_rgba(0,0,0,0.13)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/35 [&:modal]:overscroll-contain"
+      className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-lg overflow-y-auto rounded-xl border border-[#c8d9d3] bg-white p-0 text-[#242424] shadow-[0_12px_40px_rgba(0,0,0,0.13)] backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/35 [&:modal]:overscroll-contain"
       onClose={() => {
         setEditing(false);
         setSaved(false);
@@ -98,12 +98,12 @@ export function EmployeeDetailsDialog({
         pressedOutside.current = false;
       }}
     >
-      <header className="flex items-center justify-between gap-4 border-b border-[#dce2ec] px-5 py-4">
+      <header className="flex items-center justify-between gap-4 border-b border-[#dce8e2] px-5 py-4">
         <div className="flex items-center gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#edf7f6] text-[#479e9a]">
             <UserRound size={18} strokeWidth={1.6} aria-hidden="true" />
           </span>
-          <h2 id={titleId} className="text-base font-semibold text-[#243754]">
+          <h2 id={titleId} className="text-base font-semibold text-[#20313a]">
             {editing ? "Edit details" : "Employee details"}
           </h2>
         </div>
@@ -112,7 +112,7 @@ export function EmployeeDetailsDialog({
             type="submit"
             aria-label="Close details"
             disabled={saving}
-            className="grid size-9 cursor-pointer place-items-center rounded-md text-[#243754] hover:bg-[#dce7f6]"
+            className="grid size-9 cursor-pointer place-items-center rounded-md text-[#20313a] hover:bg-[#dce8e2]"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -133,7 +133,7 @@ export function EmployeeDetailsDialog({
         />
       ) : (
         <>
-          <div className="bg-[#f5f7fb] p-5">
+          <div className="bg-[#f5faf8] p-5">
             {saved && <p role="status" className="mb-3 text-sm text-[#32654b]">Changes saved.</p>}
             {statusMessage && (
               <p role={statusMessage.error ? "alert" : "status"} className={`mb-3 text-sm ${statusMessage.error ? "text-red-700" : "text-[#32654b]"}`}>
@@ -146,8 +146,8 @@ export function EmployeeDetailsDialog({
             {employee && (
               <dl className="grid gap-3 text-sm min-[420px]:grid-cols-2">
                 {fields.map(([label, value]) => (
-                  <div key={label} className="min-w-0 rounded-lg border border-[#dce2ec] bg-white px-3 py-2.5">
-                    <dt className="text-xs font-semibold text-[#536078]">{label}</dt>
+                  <div key={label} className="min-w-0 rounded-lg border border-[#dce8e2] bg-white px-3 py-2.5">
+                    <dt className="text-xs font-semibold text-[#53635e]">{label}</dt>
                     <dd className="mt-1 wrap-break-word font-medium">{value}</dd>
                   </div>
                 ))}
@@ -155,7 +155,7 @@ export function EmployeeDetailsDialog({
             )}
             {employee && "doctorId" in employee && <DoctorSpecialties key={employee.doctorId} doctorId={employee.doctorId} />}
           </div>
-          <div className="flex flex-wrap justify-end gap-2 border-t border-[#dce2ec] px-5 py-4">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-[#dce8e2] px-5 py-4">
             {employee && (
               <AccountStatusActions
                 name={`${employee.firstName} ${employee.lastName}`}
@@ -185,7 +185,7 @@ export function EmployeeDetailsDialog({
                 setStatusMessage(undefined);
                 setEditing(true);
               }}
-              className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#d7deea] bg-[#f6f8fb] px-4 text-xs font-semibold text-[#243754] hover:bg-[#e5ecf6] disabled:opacity-60"
+              className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#dce8e2] bg-[#f8fcfb] px-4 text-xs font-semibold text-[#20313a] hover:bg-[#e8f4f2] disabled:opacity-60"
             >
               <Pencil size={14} aria-hidden="true" />
               Edit details

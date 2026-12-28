@@ -47,32 +47,32 @@ export function AccountOptions({ canAdmin, canUseReception, canPatient, canUseDo
           className="transition-transform group-open:rotate-180"
         />
       </summary>
-      <div className="absolute left-1/2 top-full z-20 mt-2 w-48 -translate-x-1/2 rounded-sm border border-[#e7e9ee] bg-white p-2 shadow-lg">
+      <div className="absolute left-1/2 top-full z-20 mt-2 w-48 -translate-x-1/2 rounded-sm border border-[#e7eeeb] bg-white p-2 shadow-lg">
         <Link
           href="/profile"
           prefetch={false}
           onClick={closeDropdown}
-          className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f6f7fb] hover:after:scale-x-100 focus-visible:after:scale-x-100"
+          className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f8fcfb] hover:after:scale-x-100 focus-visible:after:scale-x-100"
         >
           <UserRound aria-hidden="true" size={16} /> My profile
         </Link>
         {canPatient && (
-          <Link href="/portal" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
+          <Link href="/portal" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f8fcfb]">
             <CalendarDays aria-hidden="true" size={16} /> Patient portal
           </Link>
         )}
         {canAdmin && (
-          <Link href="/admin" prefetch={false} onClick={closeDropdown} className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f6f7fb] hover:after:scale-x-100 focus-visible:after:scale-x-100">
+          <Link href="/admin" prefetch={false} onClick={closeDropdown} className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f8fcfb] hover:after:scale-x-100 focus-visible:after:scale-x-100">
             <ShieldCheck aria-hidden="true" size={16} /> Go to admin panel
           </Link>
         )}
         {canUseReception && (
-          <Link href="/reception" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
+          <Link href="/reception" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f8fcfb]">
             <ClipboardCheck aria-hidden="true" size={16} /> Reception
           </Link>
         )}
         {canUseDoctor && (
-          <Link href="/doctor" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f6f7fb]">
+          <Link href="/doctor" prefetch={false} onClick={closeDropdown} className="flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] hover:bg-[#f8fcfb]">
             <Stethoscope aria-hidden="true" size={16} /> Doctor portal
           </Link>
         )}

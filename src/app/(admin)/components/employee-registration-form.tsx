@@ -117,7 +117,7 @@ export function EmployeeRegistrationForm({
         action={action}
         noValidate
         aria-busy={pending}
-        className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#e6e9f0] pt-6 max-[640px]:grid-cols-1"
+        className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-[#e8eeeb] pt-6 max-[640px]:grid-cols-1"
       >
         {fields.map(({ name, label, autoComplete, icon: Icon, maxLength }) => {
           const inputId = `${prefix}-${name}`;
@@ -134,7 +134,7 @@ export function EmployeeRegistrationForm({
               >
                 {label}
               </label>
-              <div className="group relative flex h-10 items-center border-b border-[#79bfd7] px-1 transition-colors focus-within:bg-[#f1faff]">
+              <div className="group relative flex h-10 items-center border-b border-[#8acbc0] px-1 transition-colors focus-within:bg-[#f1f8f7]">
                 <Icon
                   aria-hidden="true"
                   size={18}
@@ -211,7 +211,7 @@ export function EmployeeRegistrationForm({
                 )}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#0284c7] transition-transform duration-300 group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#479e9a] transition-transform duration-300 group-focus-within:scale-x-100 motion-reduce:transition-none"
                 />
               </div>
               {hintId && (
@@ -238,7 +238,7 @@ export function EmployeeRegistrationForm({
         {state.message && (
           <div
             role={state.success ? "status" : "alert"}
-            className={`col-span-full border-l-2 px-4 py-3 text-sm leading-6 ${state.success ? "border-[#367891] bg-[#eff9fd] text-[#286780]" : "border-red-600 bg-red-50 text-red-700"}`}
+            className={`col-span-full border-l-2 px-4 py-3 text-sm leading-6 ${state.success ? "border-[#479e9a] bg-[#effafa] text-[#176b6a]" : "border-red-600 bg-red-50 text-red-700"}`}
           >
             <p className="flex items-center gap-2">
               {state.success && <Check aria-hidden="true" size={17} />}
@@ -254,7 +254,7 @@ export function EmployeeRegistrationForm({
         <button
           type="submit"
           disabled={pending}
-          className="col-span-full mt-2 w-fit cursor-pointer rounded-r-md border-l-2 border-[#8acbe0] bg-[#eff9fd] px-6 py-3 text-sm font-semibold text-[#286780] hover:bg-[#e3f4fb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#367891] disabled:cursor-wait disabled:opacity-50"
+          className="col-span-full mt-2 w-fit cursor-pointer rounded-r-md border-l-2 border-[#a9e7bc] bg-[#effafa] px-6 py-3 text-sm font-semibold text-[#176b6a] hover:bg-[#e8f4f2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-50"
         >
           {pending
             ? `Registering ${doctors ? "doctor" : "staff member"}...`

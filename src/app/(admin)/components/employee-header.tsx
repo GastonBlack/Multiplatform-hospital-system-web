@@ -27,7 +27,7 @@ export function EmployeeHeader({
   const title = doctors ? "Doctors" : "Staff";
   const Icon = doctors ? Stethoscope : UsersRound;
   return (
-    <div className="rounded-xl border border-[#d8dfeb] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.04)] sm:p-5">
+    <div className="rounded-xl border border-[#dce8e2] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.04)] sm:p-5">
       <header className="flex items-center gap-4">
         <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-[#edf7f6] text-[#479e9a]">
           <Icon aria-hidden="true" size={24} strokeWidth={1.6} />
@@ -37,7 +37,7 @@ export function EmployeeHeader({
 
       <div
         aria-label={`${title} actions`}
-        className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#dce2ec] pt-4"
+        className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#dce8e2] pt-4"
       >
         <button
           type="button"
@@ -64,7 +64,7 @@ export function EmployeeHeader({
               type="button"
               disabled
               title="Editing is not available yet."
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#d7deea] bg-[#f6f8fb] px-4 text-xs font-medium text-[#626a78] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#dce8e2] bg-[#f8fcfb] px-4 text-xs font-medium text-[#626a78] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Pencil aria-hidden="true" size={15} />
               Edit
@@ -73,7 +73,7 @@ export function EmployeeHeader({
               type="button"
               disabled
               title="Deletion is not available yet."
-              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#d7deea] bg-[#f6f8fb] px-4 text-xs font-medium text-[#626a78] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-10 items-center gap-2 rounded-md border border-[#dce8e2] bg-[#f8fcfb] px-4 text-xs font-medium text-[#626a78] disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Trash2 aria-hidden="true" size={15} />
               Delete

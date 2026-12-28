@@ -100,13 +100,13 @@ export function RegisterForm({ today }: { today: string }) {
   if (state.success) {
     return (
       <div className="flex flex-col items-center gap-6 py-8 text-center bg-white">
-        <Check aria-hidden="true" size={28} strokeWidth={1.6} className="text-[#367891]" />
+        <Check aria-hidden="true" size={28} strokeWidth={1.6} className="text-[#479e9a]" />
         <h1 className="text-xl font-medium tracking-[-0.03em]">Account created</h1>
         <p role="status" className="text-base font-medium text-[#242424]">
           {state.message}
         </p>
         <Link
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-r-md border-l-2 border-[#8acbe0] bg-[#eff9fd] px-6 py-2 text-[13px] font-semibold text-[#286780] hover:bg-[#e3f4fb] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#367891]"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-r-md border-l-2 border-[#a9e7bc] bg-[#effafa] px-6 py-2 text-[13px] font-semibold text-[#176b6a] hover:bg-[#e8f4f2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a]"
           href="/login"
         >
           Sign in
@@ -155,9 +155,9 @@ export function RegisterForm({ today }: { today: string }) {
           <Hospital
             aria-hidden="true"
             strokeWidth={1.4}
-            className="size-12 shrink-0 fill-none text-[#367891]"
+            className="size-12 shrink-0 fill-none text-[#479e9a]"
           />
-          <span className="mt-1 text-[11px] font-bold tracking-[0.12em] text-[#367891]">MHS</span>
+          <span className="mt-1 text-[11px] font-bold tracking-[0.12em] text-[#479e9a]">MHS</span>
         </div>
         <h1 className="mt-5 mb-7 text-xl font-medium tracking-[-0.03em]">Create account</h1>
         <form
@@ -198,7 +198,7 @@ export function RegisterForm({ today }: { today: string }) {
                 {input.label}
               </label>
               <div
-                className={`group relative flex items-center border-b border-[#79bfd7] px-1 transition-colors focus-within:bg-[#f1faff] hover:bg-[#f8fcfe] motion-reduce:transition-none ${input.type === "password" ? "h-8" : "h-9"}`}
+                className={`group relative flex items-center border-b border-[#8acbc0] px-1 transition-colors focus-within:bg-[#f1f8f7] hover:bg-[#f8fcfb] motion-reduce:transition-none ${input.type === "password" ? "h-8" : "h-9"}`}
               >
                 {getIconForField(input.name)}
                 <input
@@ -243,7 +243,7 @@ export function RegisterForm({ today }: { today: string }) {
                 )}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#0284c7] transition-transform duration-300 ease-out group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#479e9a] transition-transform duration-300 ease-out group-focus-within:scale-x-100 motion-reduce:transition-none"
                 />
               </div>
               {validationErrors === null && state.errors?.[input.name] && (
@@ -325,7 +325,7 @@ export function RegisterForm({ today }: { today: string }) {
         type="submit"
         form="register-form"
         disabled={pending}
-        className="relative mt-auto w-full cursor-pointer rounded-r-md bg-[#cef0ff] py-3.5 text-center text-[13px] font-semibold text-[#286780] before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-[#8acbe0] hover:bg-[#b5eaff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#367891] disabled:cursor-wait disabled:opacity-50"
+        className="relative mt-auto w-full cursor-pointer rounded-r-md bg-[#d9f0ee] py-3.5 text-center text-[13px] font-semibold text-[#176b6a] before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-[#a9e7bc] hover:bg-[#bde4e1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-50"
       >
         {pending ? "Creating account..." : "Create account"}
       </button>
@@ -333,7 +333,7 @@ export function RegisterForm({ today }: { today: string }) {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-[#286780] underline-offset-4 hover:underline"
+          className="font-medium text-[#176b6a] underline-offset-4 hover:underline"
         >
           Sign in
         </Link>

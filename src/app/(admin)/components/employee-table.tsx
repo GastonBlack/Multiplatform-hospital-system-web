@@ -63,9 +63,9 @@ export function EmployeeTable({
   return (
     <div
       aria-busy={pending || detailsPending}
-      className={`overflow-hidden rounded-xl border border-[#c8d2e2] bg-white shadow-[0_3px_12px_rgba(0,0,0,0.05)] ${pending ? "opacity-60" : ""}`}
+      className={`overflow-hidden rounded-xl border border-[#c8d9d3] bg-white shadow-[0_3px_12px_rgba(0,0,0,0.05)] ${pending ? "opacity-60" : ""}`}
     >
-      <h2 className="border-b border-[#c8d2e2] px-5 py-4 text-sm font-semibold text-[#243754]">
+      <h2 className="border-b border-[#c8d9d3] px-5 py-4 text-sm font-semibold text-[#20313a]">
         Results
       </h2>
       <EmployeeDetailsDialog
@@ -84,7 +84,7 @@ export function EmployeeTable({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[920px] border-collapse text-left text-xs">
           <caption className="sr-only">{title} directory</caption>
-          <thead className="border-b border-[#c8d2e2] bg-[#e5ecf6] text-[#344863]">
+          <thead className="border-b border-[#c8d9d3] bg-[#e8f4f2] text-[#20313a]">
             <tr>
               <th scope="col" className="w-12 px-4 py-4">
                 <input
@@ -116,7 +116,7 @@ export function EmployeeTable({
                     event.currentTarget.querySelector("button")?.focus();
                     void viewDetails(profileId);
                   }}
-                  className="cursor-pointer border-b border-[#dfe5ef] even:bg-[#f5f7fb] last:border-b-0 hover:bg-[#e8eef7] even:hover:bg-[#e8eef7] motion-safe:scale-100 motion-safe:transition-[scale,background-color] motion-safe:duration-150 motion-safe:hover:scale-[1_1.01]"
+                  className="cursor-pointer border-b border-[#dce8e2] even:bg-[#f5faf8] last:border-b-0 hover:bg-[#e8f4f2] even:hover:bg-[#e8f4f2] motion-safe:scale-100 motion-safe:transition-[scale,background-color] motion-safe:duration-150 motion-safe:hover:scale-[1_1.01]"
                 >
                   <td className="px-4 py-4">
                     <input
@@ -129,14 +129,14 @@ export function EmployeeTable({
                   <td className="whitespace-nowrap px-4 py-4 font-medium text-[#242424]">
                     {item.firstName} {item.lastName}
                   </td>
-                  <td className="px-4 py-4 text-[#536078]">{item.email}</td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#536078]">
+                  <td className="px-4 py-4 text-[#53635e]">{item.email}</td>
+                  <td className="whitespace-nowrap px-4 py-4 text-[#53635e]">
                     {item.nationalIdentificationNumber ?? "—"}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#536078]">
+                  <td className="whitespace-nowrap px-4 py-4 text-[#53635e]">
                     {item.employeeNumber}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-4 text-[#536078]">
+                  <td className="whitespace-nowrap px-4 py-4 text-[#53635e]">
                     {"medicalLicenseNumber" in item
                       ? item.medicalLicenseNumber
                       : item.staffRole}
@@ -159,7 +159,7 @@ export function EmployeeTable({
                         event.stopPropagation();
                         void viewDetails(profileId);
                       }}
-                      className="cursor-pointer rounded-md bg-[#e5ecf6] px-3 py-2 font-semibold text-[#243754] hover:bg-[#dce7f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait aria-disabled:cursor-wait"
+                      className="cursor-pointer rounded-md bg-[#e8f4f2] px-3 py-2 font-semibold text-[#20313a] hover:bg-[#dce8e2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait aria-disabled:cursor-wait"
                     >
                       View details
                     </button>

@@ -27,7 +27,7 @@ export function PasswordVisibilityButton({
       aria-controls={inputId}
       disabled={disabled}
       onClick={onToggle}
-      className="ml-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded text-[#737986] hover:bg-[#e3f4fb] hover:text-[#286780] focus-visible:outline-2 focus-visible:outline-[#367891] disabled:cursor-default disabled:opacity-50"
+      className="ml-1 flex size-8 shrink-0 cursor-pointer items-center justify-center rounded text-[#737986] hover:bg-[#e8f4f2] hover:text-[#176b6a] focus-visible:outline-2 focus-visible:outline-[#479e9a] disabled:cursor-default disabled:opacity-50"
     >
       <Icon aria-hidden="true" size={17} strokeWidth={1.6} />
     </button>

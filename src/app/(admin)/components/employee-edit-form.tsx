@@ -70,7 +70,7 @@ export function EmployeeEditForm({
 
   return (
     <form ref={formRef} action={action} aria-busy={pending}>
-      <fieldset disabled={pending} className="grid gap-4 bg-[#f5f7fb] p-5 min-[420px]:grid-cols-2">
+      <fieldset disabled={pending} className="grid gap-4 bg-[#f5faf8] p-5 min-[420px]:grid-cols-2">
         <legend className="sr-only">Editable employee details</legend>
         {fields.map(({ name, label, ...constraints }) => {
           if (name === "medicalLicenseNumber" && !doctor) return null;
@@ -83,11 +83,11 @@ export function EmployeeEditForm({
           ].filter(Boolean).join(" ");
           return (
             <div key={name} className={name === "firstName" || name === "lastName" ? "min-w-0" : "col-span-full"}>
-              <label htmlFor={fieldId} className="text-xs font-semibold text-[#344863]">
+              <label htmlFor={fieldId} className="text-xs font-semibold text-[#20313a]">
                 {label}
               </label>
               {isNationalId && (
-                <p id={`${fieldId}-hint`} className="mt-1 text-xs text-[#536078]">
+                <p id={`${fieldId}-hint`} className="mt-1 text-xs text-[#53635e]">
                   Enter 8 digits. Changing the national ID changes the number used to sign in.
                   {employee.nationalIdentificationNumber === null && " Leave it blank if the account still has no national ID."}
                 </p>
@@ -104,7 +104,7 @@ export function EmployeeEditForm({
                 }}
                 aria-invalid={!!error}
                 aria-describedby={describedBy || undefined}
-                className="mt-1 w-full rounded-md border border-[#bdcada] bg-white px-3 py-2 text-sm user-invalid:border-red-600 aria-invalid:border-red-600"
+                className="mt-1 w-full rounded-md border border-[#bde4e1] bg-white px-3 py-2 text-sm user-invalid:border-red-600 aria-invalid:border-red-600"
               />
               {error && (
                 <p id={`${fieldId}-error`} className="mt-1 text-xs text-red-700">
@@ -118,8 +118,8 @@ export function EmployeeEditForm({
           <p role="alert" className="col-span-full text-sm text-red-700">{state.message}</p>
         )}
       </fieldset>
-      <div className="flex justify-end gap-2 border-t border-[#dce2ec] px-5 py-4">
-        <button type="button" disabled={pending} onClick={onCancel} className="min-h-9 cursor-pointer rounded-md border border-[#d7deea] px-4 text-xs font-semibold text-[#243754] disabled:opacity-60">
+      <div className="flex justify-end gap-2 border-t border-[#dce8e2] px-5 py-4">
+        <button type="button" disabled={pending} onClick={onCancel} className="min-h-9 cursor-pointer rounded-md border border-[#dce8e2] px-4 text-xs font-semibold text-[#20313a] disabled:opacity-60">
           Cancel
         </button>
         <button type="submit" disabled={pending} className="min-h-9 cursor-pointer rounded-md bg-[#479e9a] px-4 text-xs font-semibold text-white hover:bg-[#287a77] disabled:opacity-60">

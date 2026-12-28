@@ -16,7 +16,7 @@ export function AdminNavigation() {
 
   return (
     <nav aria-label="Administration" className="flex flex-col gap-1">
-      <div className="mb-2 border-t border-[#c7d1de] pt-3">
+      <div className="mb-2 border-t border-[#c8d9d3] pt-3">
         <p className="text-[11px] font-bold text-[#636b78]">MANAGEMENT</p>
       </div>
       {sections.map(({ href, label, icon: Icon }) => {
@@ -27,7 +27,7 @@ export function AdminNavigation() {
             href={href}
             prefetch={false}
             aria-current={active ? "page" : undefined}
-            className={`group flex h-[42px] items-center gap-3 rounded-md border px-2.5 text-left text-[13px] outline-offset-4 transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-[#479e9a] ${active ? "border-[#c7d1de] bg-[#edf7f5] font-bold text-[#479e99]" : "border-[#c7d1de] bg-white text-[#636b78] hover:bg-[#f5f6fa] hover:text-[#242424]"}`}
+            className={`group flex h-[42px] items-center gap-3 rounded-md border px-2.5 text-left text-[13px] outline-offset-4 transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-[#479e9a] ${active ? "border-[#c8d9d3] bg-[#edf7f5] font-bold text-[#479e99]" : "border-[#c8d9d3] bg-white text-[#636b78] hover:bg-[#f5faf8] hover:text-[#242424]"}`}
           >
             <Icon aria-hidden="true" size={16} strokeWidth={1.7} className="shrink-0" />
             <span>{label}</span>

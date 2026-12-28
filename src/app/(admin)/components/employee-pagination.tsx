@@ -23,7 +23,7 @@ export function EmployeePagination({
   return (
     <nav
       aria-label={`${title} pagination`}
-      className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ccd6e5] bg-[#f3f6fb] px-4 py-3 text-xs text-[#465773]"
+      className="flex flex-wrap items-center justify-between gap-3 border-t border-[#d1e2dc] bg-[#f1f8f7] px-4 py-3 text-xs text-[#53635e]"
     >
       <span>
         {data
@@ -53,7 +53,7 @@ export function EmployeePagination({
               aria-label={`Page ${page}`}
               aria-current={data?.page === page ? "page" : undefined}
               onClick={() => onPage(page)}
-              className={`grid size-8 cursor-pointer place-items-center rounded-md ${data?.page === page ? "bg-[#479e9a] font-semibold text-white shadow-sm" : "hover:bg-[#e1e8f3]"} disabled:opacity-50`}
+              className={`grid size-8 cursor-pointer place-items-center rounded-md ${data?.page === page ? "bg-[#479e9a] font-semibold text-white shadow-sm" : "hover:bg-[#e8f4f2]"} disabled:opacity-50`}
             >
               {page}
             </button>

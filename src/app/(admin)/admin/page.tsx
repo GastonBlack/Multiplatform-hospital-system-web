@@ -30,7 +30,7 @@ export default async function AdminPage() {
     <div className="mx-auto grid w-full max-w-5xl gap-6">
       <AdminSection title="Dashboard" />
 
-      <section aria-labelledby="account-summary" className="grid justify-items-center gap-4 rounded-xl border border-[#c8d2df] bg-white p-5 text-center shadow-sm">
+      <section aria-labelledby="account-summary" className="grid justify-items-center gap-4 rounded-xl border border-[#c8d9d3] bg-white p-5 text-center shadow-sm">
         <div className="grid size-14 place-items-center rounded-xl bg-[#edf7f6] text-[#479e9a]">
           <UserRound aria-hidden="true" size={28} strokeWidth={1.6} />
         </div>
@@ -53,7 +53,7 @@ export default async function AdminPage() {
         <h2 id="quick-access" className="text-center text-base font-semibold text-[#242424]">Quick access</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map(({ href, label, description, icon: Icon }) => (
-            <Link key={href} href={href} prefetch={false} className="group flex min-h-36 flex-col items-center justify-between rounded-xl border border-[#c8d2df] bg-white p-4 text-center outline-offset-4 shadow-sm transition-colors hover:border-[#479e9a] hover:bg-[#f8fcfb] focus-visible:outline-2 focus-visible:outline-[#479e9a]">
+            <Link key={href} href={href} prefetch={false} className="group flex min-h-36 flex-col items-center justify-between rounded-xl border border-[#c8d9d3] bg-white p-4 text-center outline-offset-4 shadow-sm transition-colors hover:border-[#479e9a] hover:bg-[#f8fcfb] focus-visible:outline-2 focus-visible:outline-[#479e9a]">
               <div className="relative flex w-full items-start justify-center gap-3">
                 <span className="grid size-10 place-items-center rounded-lg bg-[#edf7f6] text-[#479e9a]">
                   <Icon aria-hidden="true" size={19} strokeWidth={1.7} />

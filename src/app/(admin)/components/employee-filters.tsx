@@ -48,7 +48,7 @@ export function EmployeeFilters({
     <form
       key={new URLSearchParams(query).toString()}
       aria-labelledby={`${section}-filters`}
-      className="my-5 rounded-xl border border-[#cbd7e7] bg-[#eaf0f8] p-4 sm:p-5"
+      className="my-5 rounded-xl border border-[#d1e2dc] bg-[#e8f4f2] p-4 sm:p-5"
       noValidate
       onSubmit={(event) => {
         event.preventDefault();
@@ -61,7 +61,7 @@ export function EmployeeFilters({
     >
       <h2
         id={`${section}-filters`}
-        className="mb-5 border-b border-[#ccd7e7] pb-3 text-sm font-semibold text-[#243754]"
+        className="mb-5 border-b border-[#d1e2dc] pb-3 text-sm font-semibold text-[#20313a]"
       >
         Filters
       </h2>
@@ -74,7 +74,7 @@ export function EmployeeFilters({
           <div key={name} className="min-w-0">
             <label
               htmlFor={`${section}-${name}`}
-              className="mb-2 block text-xs font-medium text-[#465773]"
+              className="mb-2 block text-xs font-medium text-[#53635e]"
             >
               {label}
             </label>
@@ -90,7 +90,7 @@ export function EmployeeFilters({
               aria-describedby={
                 errors?.[name] ? `${section}-${name}-error` : undefined
               }
-              className="h-10 w-full min-w-0 rounded-md border border-[#bdcada] bg-white px-3 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus:border-[#5d82b4] focus:ring-2 focus:ring-[#cdddf2] disabled:opacity-70"
+              className="h-10 w-full min-w-0 rounded-md border border-[#bde4e1] bg-white px-3 text-sm shadow-[0_1px_2px_rgba(0,0,0,0.03)] focus:border-[#479e9a] focus:ring-2 focus:ring-[#d1e2dc] disabled:opacity-70"
             />
             {errors?.[name] && (
               <p
@@ -106,7 +106,7 @@ export function EmployeeFilters({
           <div>
             <label
               htmlFor="staff-role"
-              className="mb-2 block text-xs font-medium text-[#465773]"
+              className="mb-2 block text-xs font-medium text-[#53635e]"
             >
               Role
             </label>
@@ -118,7 +118,7 @@ export function EmployeeFilters({
               aria-describedby={
                 errors?.staffRole ? "staff-role-error" : undefined
               }
-              className="h-10 w-full rounded-md border border-[#bdcada] bg-white px-3 text-xs text-[#465773] focus-visible:outline-2 focus-visible:outline-[#5d82b4]"
+              className="h-10 w-full rounded-md border border-[#bde4e1] bg-white px-3 text-xs text-[#53635e] focus-visible:outline-2 focus-visible:outline-[#479e9a]"
             >
               <option value="">All roles</option>
               <option value="Receptionist">Receptionist</option>
@@ -134,7 +134,7 @@ export function EmployeeFilters({
         <div>
           <label
             htmlFor={`${section}-status`}
-            className="mb-2 block text-xs font-medium text-[#465773]"
+            className="mb-2 block text-xs font-medium text-[#53635e]"
           >
             Status
           </label>
@@ -146,7 +146,7 @@ export function EmployeeFilters({
             aria-describedby={
               errors?.accountStatus ? `${section}-status-error` : undefined
             }
-            className="h-10 w-full rounded-md border border-[#bdcada] bg-white px-3 text-xs text-[#465773] focus-visible:outline-2 focus-visible:outline-[#5d82b4]"
+            className="h-10 w-full rounded-md border border-[#bde4e1] bg-white px-3 text-xs text-[#53635e] focus-visible:outline-2 focus-visible:outline-[#479e9a]"
           >
             <option value="">All statuses</option>
             {Object.entries(accountStatusLabels).map(([value, label]) => (
@@ -164,10 +164,10 @@ export function EmployeeFilters({
             </p>
           )}
         </div>
-        <div className="col-span-full flex items-center gap-3 border-t border-[#ccd7e7] pt-4">
+        <div className="col-span-full flex items-center gap-3 border-t border-[#d1e2dc] pt-4">
           <button
             type="submit"
-            className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#aebfd9] bg-white px-4 text-xs font-semibold text-[#479e9a] shadow-sm hover:bg-[#f5f8fd] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border border-[#bde4e1] bg-white px-4 text-xs font-semibold text-[#479e9a] shadow-sm hover:bg-[#f5faf8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60"
           >
             <Search aria-hidden="true" size={15} />
             {pending ? "Loading..." : "Search"}
@@ -178,7 +178,7 @@ export function EmployeeFilters({
               event.currentTarget.form?.reset();
               onClear();
             }}
-            className="min-h-9 cursor-pointer rounded-md px-3 text-xs font-medium text-[#465773] hover:bg-[#dce6f3] disabled:cursor-wait disabled:opacity-60"
+            className="min-h-9 cursor-pointer rounded-md px-3 text-xs font-medium text-[#53635e] hover:bg-[#dce8e2] disabled:cursor-wait disabled:opacity-60"
           >
             Clear filters
           </button>

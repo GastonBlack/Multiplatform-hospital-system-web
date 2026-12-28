@@ -12,7 +12,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <a
-          className="fixed -top-25 left-4 z-100 bg-white p-2 text-[#163f73] focus:top-4"
+          className="fixed -top-25 left-4 z-100 bg-white p-2 text-[#176b6a] focus:top-4"
           href="#contenido"
         >
           Skip to content

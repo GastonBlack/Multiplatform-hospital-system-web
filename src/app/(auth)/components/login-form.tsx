@@ -78,9 +78,9 @@ export function LoginForm() {
           <Hospital
             aria-hidden="true"
             strokeWidth={1.4}
-            className="size-12 shrink-0 fill-none text-[#367891]"
+            className="size-12 shrink-0 fill-none text-[#479e9a]"
           />
-          <span className="mt-1 text-[11px] font-bold tracking-[0.12em] text-[#367891]">
+          <span className="mt-1 text-[11px] font-bold tracking-[0.12em] text-[#479e9a]">
             MHS
           </span>
         </div>
@@ -131,7 +131,7 @@ export function LoginForm() {
                   Exactly 8 digits. No spaces, dots or hyphens.
                 </p>
               )}
-              <div className="group relative flex items-center border-b border-[#79bfd7] px-1 py-2 transition-colors focus-within:bg-[#f1faff] hover:bg-[#f8fcfe] motion-reduce:transition-none">
+              <div className="group relative flex items-center border-b border-[#8acbc0] px-1 py-2 transition-colors focus-within:bg-[#f1f8f7] hover:bg-[#f8fcfb] motion-reduce:transition-none">
                 {getIconForField(input.name)}
                 <input
                   id={`login-${input.name}`}
@@ -183,7 +183,7 @@ export function LoginForm() {
                 {/* Expand the underline from the center when the input is focused. */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#0284c7] transition-transform duration-300 ease-out group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 bg-[#479e9a] transition-transform duration-300 ease-out group-focus-within:scale-x-100 motion-reduce:transition-none"
                 />
               </div>
             </div>
@@ -205,12 +205,12 @@ export function LoginForm() {
                   />
                 </div>
               </div>
-              <span className="font-medium text-[#536078]">Remember me</span>
+              <span className="font-medium text-[#53635e]">Remember me</span>
             </label>
 
             <Link
               href="/forgot-password"
-              className="shrink-0 whitespace-nowrap font-medium text-[#286780] underline-offset-4 hover:underline"
+              className="shrink-0 whitespace-nowrap font-medium text-[#176b6a] underline-offset-4 hover:underline"
             >
               Forgot password?
             </Link>
@@ -270,7 +270,7 @@ export function LoginForm() {
         type="submit"
         form="login-form"
         disabled={pending}
-        className="relative mt-auto w-full cursor-pointer rounded-r-md bg-[#cef0ff] py-3.5 text-center text-[13px] font-semibold text-[#286780] before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-[#8acbe0] hover:bg-[#b5eaff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#367891] disabled:cursor-wait disabled:opacity-50"
+        className="relative mt-auto w-full cursor-pointer rounded-r-md bg-[#d9f0ee] py-3.5 text-center text-[13px] font-semibold text-[#176b6a] before:absolute before:left-0 before:top-1/2 before:h-6 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-[#a9e7bc] hover:bg-[#bde4e1] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-50"
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>
@@ -278,7 +278,7 @@ export function LoginForm() {
         New patient?{" "}
         <Link
           href="/register"
-          className="font-medium text-[#286780] underline-offset-4 hover:underline"
+          className="font-medium text-[#176b6a] underline-offset-4 hover:underline"
         >
           Create an account
         </Link>

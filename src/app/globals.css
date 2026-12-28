@@ -16,14 +16,14 @@
 
 @layer base {
   :root {
-    --mhs-surface: #f5fafc;
+    --mhs-surface: #f5faf8;
     --mhs-surface-raised: #ffffff;
-    --mhs-surface-border: #e7e9ee;
+    --mhs-surface-border: #e7eeeb;
     --mhs-on-surface: #242424;
     --mhs-primary: #479e9a;
     --mhs-primary-hover: #287a77;
     --mhs-on-primary: #ffffff;
-    --mhs-clinical-info: #367891;
+    --mhs-clinical-info: #479e9a;
     --mhs-warning: #926816;
     --mhs-critical: #b42318;
     --mhs-success: #247a4d;

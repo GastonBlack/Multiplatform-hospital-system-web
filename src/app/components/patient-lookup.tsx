@@ -54,7 +54,7 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
   return (
     <div className="grid max-w-2xl gap-4">
       <form
-        className="grid gap-3 rounded-xl border border-[#c8d2e2] bg-[#f5f7fb] p-5"
+        className="grid gap-3 rounded-xl border border-[#c8d9d3] bg-[#f5faf8] p-5"
         onSubmit={(event) => {
           event.preventDefault();
           if (pending) return;
@@ -69,8 +69,8 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
           });
         }}
       >
-        <label htmlFor={inputId} className="text-sm font-semibold text-[#243754]">National ID</label>
-        <p id={`${inputId}-hint`} className="text-sm text-[#536078]">Exactly 8 digits. No spaces, dots or hyphens.</p>
+        <label htmlFor={inputId} className="text-sm font-semibold text-[#20313a]">National ID</label>
+        <p id={`${inputId}-hint`} className="text-sm text-[#53635e]">Exactly 8 digits. No spaces, dots or hyphens.</p>
         <div className="flex flex-wrap items-center gap-2">
           <input
             id={inputId}
@@ -84,7 +84,7 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
             required
             pattern="[0-9]{8}"
             aria-describedby={`${inputId}-hint`}
-            className="min-h-10 w-40 rounded-md border border-[#aebcd1] bg-white px-3 text-sm text-[#242424] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a]"
+            className="min-h-10 w-40 rounded-md border border-[#bde4e1] bg-white px-3 text-sm text-[#242424] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a]"
           />
           <button type="submit" disabled={pending} className={accountButtonClass}>
             {pending ? "Searching…" : "Find patient"}
@@ -95,21 +95,21 @@ export function PatientLookup({ mode }: { mode: "administration" | "reception" }
       {notice && <p role={notice.error ? "alert" : "status"} className={`text-sm ${notice.error ? "text-red-700" : "text-[#32654b]"}`}>{notice.text}</p>}
       {result.message && <p role="alert" className="text-sm text-red-700">{result.message}</p>}
       {patient && name && status && (
-        <section className="rounded-xl border border-[#c8d2e2] bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-[#243754]">{name}</h2>
+        <section className="rounded-xl border border-[#c8d9d3] bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-[#20313a]">{name}</h2>
           <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-3">
             <div>
-              <dt className="font-medium text-[#536078]">National ID</dt>
+              <dt className="font-medium text-[#53635e]">National ID</dt>
               <dd className="mt-1">{patient.nationalIdentificationNumber}</dd>
             </div>
             <div>
-              <dt className="font-medium text-[#536078]">Account status</dt>
+              <dt className="font-medium text-[#53635e]">Account status</dt>
               <dd className={`mt-1 inline-block rounded-full px-2.5 py-1 text-xs ${accountStatusBackgrounds[status]}`}>
                 {accountStatusLabels[status]}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-[#536078]">Identity verification</dt>
+              <dt className="font-medium text-[#53635e]">Identity verification</dt>
               <dd className="mt-1">
                 {patient.identityVerifiedAt
                   ? <time dateTime={patient.identityVerifiedAt}>{new Date(patient.identityVerifiedAt).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</time>

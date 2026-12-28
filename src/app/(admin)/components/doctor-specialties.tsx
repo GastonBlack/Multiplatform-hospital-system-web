@@ -45,7 +45,7 @@ export function DoctorSpecialties({ doctorId }: { doctorId: string }) {
 
   const available = catalog?.filter((specialty) => !assigned.some(({ id }) => id === specialty.id));
   return (
-    <details className="mt-4 rounded-lg border border-[#dce2ec] bg-white p-3" onToggle={(event) => {
+    <details className="mt-4 rounded-lg border border-[#dce8e2] bg-white p-3" onToggle={(event) => {
       if (event.currentTarget.open && !catalog && !pending) load();
     }}>
       <summary className="cursor-pointer text-sm font-semibold">Medical specialties</summary>

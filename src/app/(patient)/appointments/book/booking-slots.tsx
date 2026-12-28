@@ -51,7 +51,7 @@ export function BookingSlots({ specialtyId, specialtyName, date, doctorId, group
       .format(new Date(date + "T00:00:00Z"));
     return (
       <section className={schedulingPanel} data-booking-review>
-        <h2 ref={summaryHeading} tabIndex={-1} className="text-lg font-semibold text-[#243754]">Review your appointment</h2>
+        <h2 ref={summaryHeading} tabIndex={-1} className="text-lg font-semibold text-[#20313a]">Review your appointment</h2>
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div><dt className="text-slate-600">Specialty</dt><dd className="font-semibold">{specialtyName}</dd></div>
           <div><dt className="text-slate-600">Doctor</dt><dd className="font-semibold">{selectedDoctor.firstName} {selectedDoctor.lastName}</dd></div>
@@ -79,7 +79,7 @@ export function BookingSlots({ specialtyId, specialtyName, date, doctorId, group
           <legend className="mb-3 text-sm text-slate-600">Appointment times in Montevideo</legend>
           {groups.map((doctor) => (
             <section key={doctor.doctorId} className="rounded-xl border border-slate-200 p-4">
-              <h2 className="mb-3 flex items-center gap-2 font-semibold text-[#243754]">
+              <h2 className="mb-3 flex items-center gap-2 font-semibold text-[#20313a]">
                 <UserRound size={17} aria-hidden /> {doctor.firstName} {doctor.lastName}
               </h2>
               {!doctor.slots.some(({ status }) => status === "Available") && (

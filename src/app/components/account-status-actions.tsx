@@ -47,7 +47,7 @@ export function AccountStatusActions({
             onConfirm={() => onChange("reactivate")}
           />
         ) : (
-          <p className="text-sm text-[#536078]">Reception must verify this patient’s identity before reactivation.</p>
+          <p className="text-sm text-[#53635e]">Reception must verify this patient’s identity before reactivation.</p>
         )
       )}
     </>

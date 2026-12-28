@@ -3,7 +3,7 @@
 import { useId, useRef, useTransition } from "react";
 
 export const accountButtonClass =
-  "min-h-9 cursor-pointer rounded-md border border-[#c8d2e2] bg-white px-4 py-2 text-sm font-semibold text-[#243754] hover:bg-[#e5ecf6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60";
+  "min-h-9 cursor-pointer rounded-md border border-[#c8d9d3] bg-white px-4 py-2 text-sm font-semibold text-[#20313a] hover:bg-[#e8f4f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#479e9a] disabled:cursor-wait disabled:opacity-60";
 
 export function ConfirmAccountAction({
   label,
@@ -30,7 +30,7 @@ export function ConfirmAccountAction({
         ref={dialog}
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-[#c8d2e2] bg-white p-5 text-[#242424] shadow-xl backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/35 [&:modal]:overscroll-contain"
+        className="m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-md overflow-y-auto rounded-xl border border-[#c8d9d3] bg-white p-5 text-[#242424] shadow-xl backdrop:overflow-hidden backdrop:overscroll-contain backdrop:bg-black/35 [&:modal]:overscroll-contain"
         onCancel={(event) => {
           event.stopPropagation();
           if (pending) event.preventDefault();
@@ -40,7 +40,7 @@ export function ConfirmAccountAction({
         onPointerUp={(event) => event.stopPropagation()}
       >
         <h1 id={titleId} className="font-semibold">{label}?</h1>
-        <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-[#536078]">{description}</p>
+        <p id={descriptionId} className="mt-2 text-sm leading-relaxed text-[#53635e]">{description}</p>
         <form
           method="dialog"
           className="mt-5 flex flex-wrap justify-end gap-2"

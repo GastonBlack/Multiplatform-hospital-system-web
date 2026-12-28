@@ -95,7 +95,7 @@ export default async function BookAppointmentPage({ searchParams }: {
             </form>
           )}
           {step > 1 && specialty && (
-            <div className="flex gap-3 rounded-xl bg-[#edf7f6] p-4 text-sm text-[#243754]">
+            <div className="flex gap-3 rounded-xl bg-[#edf7f6] p-4 text-sm text-[#20313a]">
               <CalendarDays size={20} className="shrink-0" aria-hidden />
               <div>
                 <p className="font-semibold">{specialty.name}{preferred ? " · " + preferred.firstName + " " + preferred.lastName : ""}</p>

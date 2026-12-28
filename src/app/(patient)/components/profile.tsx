@@ -61,7 +61,7 @@ export function Profile({ profile, patient }: { profile: UserProfile; patient?: 
               >
                 Next step: confirm your registration
               </h2>
-              <p className="mt-2 max-w-[64ch] text-sm leading-6 text-[#536078]">
+              <p className="mt-2 max-w-[64ch] text-sm leading-6 text-[#53635e]">
                 Visit the hospital in person to confirm your registration. You
                 can already view your account details here.
               </p>
@@ -77,7 +77,7 @@ export function Profile({ profile, patient }: { profile: UserProfile; patient?: 
         >
           Account details
         </h2>
-        <dl className="grid grid-cols-2 border-t border-[#e6e9f0] max-[480px]:grid-cols-1">
+        <dl className="grid grid-cols-2 border-t border-[#e8eeeb] max-[480px]:grid-cols-1">
           {[
             { label: "First name", value: profile.firstName, icon: UserRound },
             { label: "Last name", value: profile.lastName, icon: UserRound },
@@ -94,7 +94,7 @@ export function Profile({ profile, patient }: { profile: UserProfile; patient?: 
           ].map(({ label, value, icon: Icon }) => (
             <div
               key={label}
-              className="flex items-start gap-3 border-b border-[#e6e9f0] py-5 pr-5"
+              className="flex items-start gap-3 border-b border-[#e8eeeb] py-5 pr-5"
             >
               <Icon
                 aria-hidden="true"
@@ -113,7 +113,7 @@ export function Profile({ profile, patient }: { profile: UserProfile; patient?: 
         </dl>
       </section>
 
-      <section aria-labelledby="change-password" className="mt-10 border-t border-[#e6e9f0] pt-7">
+      <section aria-labelledby="change-password" className="mt-10 border-t border-[#e8eeeb] pt-7">
         <div className="flex items-center gap-3">
           <LockKeyhole aria-hidden="true" size={20} strokeWidth={1.6} className="text-[#479e9a]" />
           <h2 id="change-password" className="text-base font-semibold tracking-[-0.02em]">Change password</h2>
@@ -129,7 +129,7 @@ export function Profile({ profile, patient }: { profile: UserProfile; patient?: 
           ].map(({ id, label, autoComplete }, index) => (
             <div key={id} className={index === 0 ? "col-span-full" : ""}>
               <label htmlFor={id} className="text-xs text-[#626a78]">{label}</label>
-              <input id={id} type="password" autoComplete={autoComplete} placeholder={label} className="mt-2 h-10 w-full cursor-not-allowed border-b border-[#d7dbe5] bg-[#f8f9fc] px-3 text-sm disabled:opacity-70" />
+              <input id={id} type="password" autoComplete={autoComplete} placeholder={label} className="mt-2 h-10 w-full cursor-not-allowed border-b border-[#dce8e2] bg-[#f8fcfb] px-3 text-sm disabled:opacity-70" />
             </div>
           ))}
           <button type="button" className="col-span-full mt-1 w-fit cursor-not-allowed rounded px-5 py-2.5 text-xs font-semibold text-white disabled:bg-[#479e9a]/50">Update password</button>

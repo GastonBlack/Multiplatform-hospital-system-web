@@ -14,11 +14,11 @@ const navigationColumns = [
 ];
 
 const linkClass = "text-[13px] font-medium transition-colors hover:text-[#287a77] focus-visible:outline-2 focus-visible:outline-offset-4";
-const portalLinkClass = "flex size-8 items-center justify-center rounded-full text-white transition-transform hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25324b]";
+const portalLinkClass = "flex size-8 items-center justify-center rounded-full text-white transition-transform hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#20313a]";
 
 export function SiteFooter() {
   return (
-    <footer className="w-full bg-white text-[#1e293b]">
+    <footer className="w-full bg-white text-[#20313a]">
       <div className="mx-auto max-w-6xl px-6 py-12 sm:px-10">
         <div className="mb-12 border-t border-slate-200" />
 
@@ -27,7 +27,7 @@ export function SiteFooter() {
             <Link
               href="/"
               aria-label="MHS home"
-              className="group mb-7 inline-flex items-center gap-2.5 text-[21px] font-bold tracking-tight text-[#25324b] focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="group mb-7 inline-flex items-center gap-2.5 text-[21px] font-bold tracking-tight text-[#20313a] focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <Hospital size={34} strokeWidth={1.7} className="shrink-0 text-[#479e9a] transition-transform group-hover:scale-105" aria-hidden="true" />
               MHS
@@ -71,7 +71,7 @@ export function SiteFooter() {
           <nav aria-labelledby="footer-portal-title" className="lg:col-span-2 lg:pt-1.5">
             <h2 id="footer-portal-title" className="mb-7 text-[15px] font-semibold">Patient Portal</h2>
             <div className="flex flex-wrap items-center gap-2.5">
-              <Link href="/appointments/book" aria-label="Book an Appointment" className={portalLinkClass + " bg-[#3b5998]"}>
+              <Link href="/appointments/book" aria-label="Book an Appointment" className={portalLinkClass + " bg-[#176b6a]"}>
                 <CalendarDays size={15} aria-hidden="true" />
               </Link>
               <Link href="/appointments" aria-label="My Appointments" className={portalLinkClass + " bg-[#287a77]"}>

@@ -29,7 +29,7 @@ export function EmployeeManagement({
   }
 
   return (
-    <section className="mx-auto max-w-[1280px] rounded-2xl border border-[#dce2ec] bg-[#f2f4f8] p-3 text-[#242424] sm:p-6">
+    <section className="mx-auto max-w-[1280px] rounded-2xl border border-[#dce8e2] bg-[#eef4f1] p-3 text-[#242424] sm:p-6">
       <EmployeeHeader
         section={section}
         registrationOpen={registrationOpen}
@@ -44,7 +44,7 @@ export function EmployeeManagement({
           id={
             section === "doctors" ? "doctor-registration" : "staff-registration"
           }
-          className="mt-5 rounded-xl border border-[#d1dbe9] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:p-6"
+          className="mt-5 rounded-xl border border-[#d1e2dc] bg-white p-4 shadow-[0_2px_8px_rgba(0,0,0,0.04)] sm:p-6"
         >
           {section === "doctors" ? (
             <DoctorRegistrationForm />

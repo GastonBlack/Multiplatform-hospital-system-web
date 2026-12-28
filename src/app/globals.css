@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-mhs-surface: var(--mhs-surface);
+  --color-mhs-surface-raised: var(--mhs-surface-raised);
+  --color-mhs-surface-border: var(--mhs-surface-border);
+  --color-mhs-on-surface: var(--mhs-on-surface);
+  --color-mhs-primary: var(--mhs-primary);
+  --color-mhs-primary-hover: var(--mhs-primary-hover);
+  --color-mhs-on-primary: var(--mhs-on-primary);
+  --color-mhs-clinical-info: var(--mhs-clinical-info);
+  --color-mhs-warning: var(--mhs-warning);
+  --color-mhs-critical: var(--mhs-critical);
+  --color-mhs-success: var(--mhs-success);
+}
+
+@layer base {
+  :root {
+    --mhs-surface: #f5fafc;
+    --mhs-surface-raised: #ffffff;
+    --mhs-surface-border: #e7e9ee;
+    --mhs-on-surface: #242424;
+    --mhs-primary: #479e9a;
+    --mhs-primary-hover: #287a77;
+    --mhs-on-primary: #ffffff;
+    --mhs-clinical-info: #367891;
+    --mhs-warning: #926816;
+    --mhs-critical: #b42318;
+    --mhs-success: #247a4d;
+  }
+}
+
 @layer base {
   *,
   *::before,

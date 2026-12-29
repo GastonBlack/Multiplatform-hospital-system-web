@@ -29,8 +29,8 @@ export async function SiteHeader() {
     "relative inline-flex min-h-10 items-center justify-center whitespace-nowrap px-3 font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:after:scale-x-100 focus-visible:after:scale-x-100";
 
   return (
-    <header className="relative z-10 mx-auto w-[calc(100%-32px)] rounded-b-sm border border-t-0 border-[#e7eeeb] bg-white px-4 shadow-[0_8px_24px_rgba(36,36,36,0.12)] lg:w-[70%] lg:px-6">
-      <div className="grid min-h-[88px] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+    <header className="relative z-10 w-full rounded-b-sm border border-x-0 border-t-0 border-[#e7eeeb] bg-white shadow-[0_8px_24px_rgba(36,36,36,0.12)]">
+      <div className="mx-auto grid min-h-[88px] w-[calc(100%-48px)] max-w-[1120px] grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-3 max-[600px]:w-[calc(100%-32px)] lg:grid-cols-[auto_minmax(0,1fr)_auto]">
         <Link
           href="/"
           aria-label="MHS home"

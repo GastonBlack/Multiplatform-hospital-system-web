@@ -8,6 +8,7 @@ import { logoutAction } from "@/app/(auth)/actions";
 export function AccountOptions({ canAdmin, canUseReception, canPatient, canUseDoctor }: { canAdmin: boolean; canUseReception: boolean; canPatient: boolean; canUseDoctor: boolean }) {
   const [state, action, pending] = useActionState(logoutAction, {});
   const dropdownRef = useRef<HTMLDetailsElement>(null);
+  const profileHref = canPatient ? "/portal/profile" : canUseDoctor ? "/doctor/profile" : "/profile";
 
   function closeDropdown() {
     if (dropdownRef.current) dropdownRef.current.open = false;
@@ -49,7 +50,7 @@ export function AccountOptions({ canAdmin, canUseReception, canPatient, canUseDo
       </summary>
       <div className="absolute left-1/2 top-full z-20 mt-2 w-48 -translate-x-1/2 rounded-sm border border-[#e7eeeb] bg-white p-2 shadow-lg">
         <Link
-          href="/profile"
+          href={profileHref}
           prefetch={false}
           onClick={closeDropdown}
           className="relative flex min-h-10 items-center gap-2 px-3 text-xs font-semibold text-[#242424] after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-4/5 after:-translate-x-1/2 after:scale-x-0 after:bg-[#479e9a] after:transition-transform hover:bg-[#f8fcfb] hover:after:scale-x-100 focus-visible:after:scale-x-100"

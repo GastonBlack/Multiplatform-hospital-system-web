@@ -9,7 +9,7 @@ import { logoutAction } from "@/app/(auth)/actions";
 const links = [
   { href: "/portal", label: "Overview", icon: Hospital },
   { href: "/appointments", label: "Appointments", icon: CalendarDays },
-  { href: "/profile", label: "My profile", icon: UserRound },
+  { href: "/portal/profile", label: "My profile", icon: UserRound },
 ];
 
 export function PatientNavigation({ name }: { name: string }) {

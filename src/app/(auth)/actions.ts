@@ -16,7 +16,7 @@ import { resolveSessionTokens } from "@/lib/auth/renewal.server";
 import { getRenderSession } from "@/lib/auth/render-session.server";
 import { ApiError } from "@/lib/api/errors";
 import { getValidatedSession } from "@/features/auth/api.server";
-import { isActivePatient } from "@/lib/auth/policy";
+import { isActiveDoctor, isActivePatient } from "@/lib/auth/policy";
 import { loginValues, validateForm } from "./validation";
 import type { FormState } from "./types";
 
@@ -45,14 +45,27 @@ export async function loginAction(
     if (!(error instanceof ApiError)) throw error;
     return failure(error);
   }
-  if (auth) redirect(isActivePatient(auth.session) ? "/portal" : "/profile");
+  if (auth) {
+    redirect(
+      isActiveDoctor(auth.session)
+        ? "/doctor/agenda"
+        : isActivePatient(auth.session)
+          ? "/portal"
+          : "/profile",
+    );
+  }
   const { values, errors } = validateForm(data, false);
   if (Object.keys(errors).length)
     return { errors, message: "Please check the highlighted fields." };
-  let patient = false;
+  let destination = "/profile";
   try {
     const response = await login(loginValues(values));
-    patient = isActivePatient(await getValidatedSession(response.accessToken));
+    const session = await getValidatedSession(response.accessToken);
+    destination = isActiveDoctor(session)
+      ? "/doctor/agenda"
+      : isActivePatient(session)
+        ? "/portal"
+        : "/profile";
     await saveTokens(response);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
@@ -60,7 +73,7 @@ export async function loginAction(
     }
     return failure(error);
   }
-  redirect(patient ? "/portal" : "/profile");
+  redirect(destination);
 }
 
 export async function registerAction(
